@@ -1623,7 +1623,7 @@ MINIS = """
       <li><span><b>I check the licence and quote</b> by email. Price depends on size and how many.</span></li>
       <li><span><b>Printed, washed and cured,</b> then posted. Tell me if you want supports removed or left on.</span></li>
     </ol>
-    <p class="rule"><b>What I can print:</b> your own sculpts, and files from designers whose licence allows printing for other people. No Games Workshop models, and no scans or copies of anyone's official miniatures.</p>
+    <p class="rule"><b>What I can print:</b> your own sculpts, and files from designers whose licence allows printing for other people. No scans or copies of official miniatures from any games company.</p>
   </section>
 
   <div class="more">
