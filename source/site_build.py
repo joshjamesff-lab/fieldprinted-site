@@ -789,9 +789,23 @@ input[type=range]{width:100%;accent-color:var(--yellow)}
   .acts .act.buy{flex:1;text-align:center}
   footer{flex-direction:column;gap:6px}
 }
+/* ---------- tools page: four plain cards, one line and one button each */
+.toolbox{display:grid;grid-template-columns:1fr;gap:12px}
+.tool{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--paper);transition:border-color 150ms var(--ease)}
+.tool h2{font:900 24px/1.05 var(--display);letter-spacing:.06em;text-transform:uppercase;margin:0}
+.tool p{margin:0;font-size:14px;line-height:1.5;color:var(--muted);max-width:46ch}
+.tool .act{margin-top:auto}
+.tool:hover{border-color:var(--paper)}
+.tool:hover .act{border-color:var(--paper)}
+.tool:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+@media (min-width:641px){.toolbox{grid-template-columns:1fr 1fr;gap:16px}.tool{padding:24px;min-height:180px}.tool h2{font-size:28px}.tool p{font-size:15px}}
+@media (max-width:640px){.tool{padding:16px;gap:8px}.tool h2{font-size:21px}.tool p{font-size:13px}.tool .act{align-self:stretch;text-align:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 """
 
+# Drawer baseplates (Gridfinity) and 10-inch rack faceplates are switched off for now (Josh, 29 Nov 2026).
+# Their pages, prices and js/measure.js are all still here: set this to True and rebuild to bring them back.
+SHOW_MADE_TO_MEASURE = False
 MEASURE_PAGES = ("drawer-baseplates.html", "rack-faceplates.html", "fit-slice.html")
 
 
@@ -885,7 +899,7 @@ HOME = """
   <!-- YOUR LINKS: paste each address between the quotes in href="".
        Any link left empty shows as "Soon" and can't be clicked. -->
   <nav class="links compact" aria-label="More">
-    <a class="link" href="tools.html"><span class="k">Size it</span><span class="t">All tools</span><span class="go" aria-hidden="true">&#8594;</span></a>
+    <a class="link" href="tools.html"><span class="k">Price it</span><span class="t">All tools</span><span class="go" aria-hidden="true">&#8594;</span></a>
     <a class="link" href="minis.html"><span class="k">Tabletop</span><span class="t">Resin miniatures</span><span class="go" aria-hidden="true">&#8594;</span></a>
     <a class="link" href="request.html#comms"><span class="k">Comms</span><span class="t">Nodes and ATAK</span><span class="go" aria-hidden="true">&#8594;</span></a>
   </nav>
@@ -1039,23 +1053,7 @@ LAYERS_SVG = """<svg class="layers" viewBox="0 0 320 170" role="img" aria-label=
 D_PRICE = PRICES["drawer"]
 R_PRICE = PRICES["rack"]
 
-SHOP = """
-  <header class="head">
-    <p class="label">Printed to order</p>
-    <h1>Kit for sale</h1>
-    <p class="intro">Tough PETG or stiffer carbon-fibre PETG. Prices include UK postage, and you pay by PayPal when you order.</p>
-    <nav class="jump" aria-label="On this page"><a class="hot" href="#approved">Kit</a><a href="#mtm">Made to measure</a><a href="#reorder">Reorder by code</a><a href="#specs">Specs</a></nav>
-  </header>
-
-  <section id="approved" aria-label="Kit for sale">
-    <div class="approved" id="approved-list" style="margin-top:0"></div>
-    <div class="empty" id="approved-empty" style="margin-top:0">
-      <b>Nothing listed yet</b>
-      <p>New kit gets listed here once it's been printed and tested.</p>
-    </div>
-    <p class="rule"><b>Airsoft:</b> accessories and parts for airsoft replicas only, sold to over-18s. No complete replicas, and nothing that fits a real firearm.</p>
-  </section>
-
+SHOP_MTM = """
   <section id="mtm" aria-labelledby="mtm-h">
     <p class="label">Sized to your kit</p>
     <h2 id="mtm-h">Made to measure</h2>
@@ -1075,7 +1073,26 @@ SHOP = """
     </div>
     <p class="rule"><b>Not sure it'll fit?</b> For custom parts there's a <a href="fit-slice.html">Fit-slice</a>: a small test print of just the bit that has to fit, credited to your order.</p>
   </section>
+"""
 
+SHOP = """
+  <header class="head">
+    <p class="label">Printed to order</p>
+    <h1>Kit for sale</h1>
+    <p class="intro">Tough PETG or stiffer carbon-fibre PETG. Prices include UK postage, and you pay by PayPal when you order.</p>
+    <nav class="jump" aria-label="On this page"><a class="hot" href="#approved">Kit</a>__MTM_JUMP__<a href="#reorder">Reorder by code</a><a href="#specs">Specs</a></nav>
+  </header>
+
+  <section id="approved" aria-label="Kit for sale">
+    <div class="approved" id="approved-list" style="margin-top:0"></div>
+    <div class="empty" id="approved-empty" style="margin-top:0">
+      <b>Nothing listed yet</b>
+      <p>New kit gets listed here once it's been printed and tested.</p>
+    </div>
+    <p class="rule"><b>Airsoft:</b> accessories and parts for airsoft replicas only, sold to over-18s. No complete replicas, and nothing that fits a real firearm.</p>
+  </section>
+
+__MTM_SECTION__
   <section id="reorder" aria-labelledby="reorder-h">
     <p class="label">Had one before?</p>
     <h2 id="reorder-h">Reorder by part code</h2>
@@ -1646,6 +1663,8 @@ def measure_order(what):
 
 def measure_head(current, label, title, intro):
     links = [("tools.html", "All tools"), ("drawer-baseplates.html", "Drawer baseplates"), ("rack-faceplates.html", "Rack faceplates"), ("fit-slice.html", "Fit-slice")]
+    if not SHOW_MADE_TO_MEASURE:
+        links = [("tools.html", "&#8592; All tools")]
     sub = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == current else "", t) for h, t in links)
     return """
   <header class="head">
@@ -1767,28 +1786,29 @@ RACK_PAGE = measure_head("rack-faceplates.html", "Made to measure", "Rack facepl
 
 
 # ---------------------------------------------------------------- tools hub and fit-slice
+# One line each, one button each. Plain words: a first-time customer should know which to pick.
 TOOLS = [
-    ("Price it", "Rough price", "Drop in an STL or type the size for a ballpark with postage, then send it with your request.", "request.html#estimate", "Get a rough price"),
-    ("Found a model?", "Print a link", "Paste a MakerWorld, Cults3D, Printables or Thingiverse link and I'll quote to print it, if the licence allows.", "request.html#ask-print", "Request a print"),
-    ("Has to fit?", "Fit-slice first", "A small test print of just the bit that has to fit, credited to your order. Report back how it fits.", "fit-slice.html", "How it works"),
-    ("Made to measure", "Drawer baseplates", "Type your drawer size, get a Gridfinity-compatible grid that fills it. Priced as you type.", "drawer-baseplates.html", "Size a baseplate"),
-    ("Made to measure", "Rack faceplates", "1U and 2U plates for 10-inch racks, cut for your Pi, NUC, switch or keystone jacks.", "rack-faceplates.html", "Design a faceplate"),
-    ("Had one before?", "Reorder by part code", "Type the code from your bag label, like FP-AIR-0001-R1, to get the same again.", "shop.html#reorder", "Find a part"),
-    ("Before you order", "Specs and tolerances", "How close to size a print comes out, why layer direction matters, and which material for what.", "shop.html#specs", "Read the specs"),
-    ("See the work", "Project gallery", "Recent jobs by type, with every photo and the notes. Ask for one like it in a tap.", "jobs.html", "Browse jobs"),
-    ("Something else", "Request form", "Photos, measurements and what you need. I reply by email with a price.", "request.html#request", "Send a request"),
+    ("Get a rough price", "Upload a 3D file or type in a size to see a ballpark price, with UK postage.", "request.html#estimate", "Get a price"),
+    ("Print a model I found", "Paste a link from MakerWorld, Printables or similar and I'll quote to print it.", "request.html#ask-print", "Send the link"),
+    ("Test the fit first", "Get a small test piece of the bit that has to fit, before the full part. It comes off your bill.", "fit-slice.html", "See how it works"),
+    ("Reorder a part", "Type the code from your bag label to order the same part again.", "shop.html#reorder", "Find my part"),
 ]
 TOOLS_PAGE = """
   <header class="head">
-    <p class="label">Do it yourself, then I print it</p>
+    <p class="label">Quick ways to start</p>
     <h1>Tools</h1>
-    <p class="intro">Price it, size it, test the fit or reorder. Each one ends in an order or a quote.</p>
+    <p class="intro">Pick the one that fits what you need. Each one ends with a price or an order.</p>
   </header>
   <section aria-label="Tools">
-    <div class="mtm tools">
-""" + "".join("""      <a class="item" href="%s"><p class="label">%s</p><h3>%s</h3><p class="body">%s</p><span class="act">%s &#8594;</span></a>
-""" % (h, esc(k), esc(t), esc(b), esc(c)) for k, t, b, h, c in TOOLS) + """    </div>
+    <div class="toolbox">
+""" + "".join("""      <a class="tool" href="%s"><h2>%s</h2><p>%s</p><span class="act">%s &#8594;</span></a>
+""" % (h, esc(t), esc(b), esc(c)) for t, b, h, c in TOOLS) + """    </div>
   </section>
+
+  <div class="more">
+    <p>Something else? Send a photo and a rough size, and I'll reply by email with a price.</p>
+    <a class="act" href="request.html#request">Send a request</a>
+  </div>
 """
 
 
@@ -1962,10 +1982,12 @@ PAGES = [
     ("shop.html", "Shop | Field Printed", "Airsoft parts printed to order in PETG and carbon-fibre PETG. Order, then pay by PayPal.", SHOP),
     ("request.html", "Custom parts | Field Printed", "Request a custom 3D-printed part, a Meshtastic node or ATAK team setup.", REQUEST),
     ("minis.html", "Miniatures | Field Printed", "Resin-printed miniatures for tabletop wargames: single figures, units, bits and bases, printed to order.", MINIS),
-    ("tools.html", "Tools | Field Printed", "Price a 3D-printed part from an STL, size a drawer baseplate or rack faceplate, test the fit or reorder by part code.", TOOLS_PAGE),
+    ("tools.html", "Tools | Field Printed", "Get a rough price for a 3D-printed part, print a model you found, test the fit first or reorder a part.", TOOLS_PAGE),
     ("fit-slice.html", "Fit-slice first | Field Printed", "Test print of just the part that has to fit, credited to your order. Report how it fits.", fitslice_page()),
+] + ([
     ("drawer-baseplates.html", "Drawer baseplates | Field Printed", "Gridfinity-compatible drawer baseplates made to your drawer size, posted flat in tiles. Price it yourself and order.", DRAWER_PAGE),
     ("rack-faceplates.html", "Rack faceplates | Field Printed", "3D-printed 1U and 2U faceplates for 10-inch racks, with cut-outs for a Raspberry Pi, NUC, switch or keystone jacks.", RACK_PAGE),
+] if SHOW_MADE_TO_MEASURE else []) + [
     ("jobs.html", "Recent jobs | Field Printed", "Photos of recent 3D-printed airsoft parts, Meshtastic nodes and tabletop terrain.", jobs_html()),
     ("staff.html", "Orders | Field Printed", "Staff sign in.", STAFF),
 ]
@@ -2020,6 +2042,8 @@ def d_fill_range():
 
 
 def fill(s):
+    s = s.replace("__MTM_JUMP__", '<a href="#mtm">Made to measure</a>' if SHOW_MADE_TO_MEASURE else "")
+    s = s.replace("__MTM_SECTION__", SHOP_MTM if SHOW_MADE_TO_MEASURE else "")
     tokens = {"__D_FROM__": gbp(math.ceil(max(PRICES["estimator"]["minimumOrder"], drawer_printing(4)) + D_PRICE["postageLargeLetter"])), "__D_STARTER__": '<span data-price="drawer.starterBins">%s</span>' % gbp(D_PRICE["starterBins"]),
               "__D_FILL__": d_fill_range(), "__R_FROM__": '<span data-price="rack.library1U">%s</span>' % gbp(R_PRICE["library1U"]),
               "__R_1U__": '<span data-price="rack.library1U">%s</span>' % gbp(R_PRICE["library1U"]), "__R_2U__": '<span data-price="rack.library2U">%s</span>' % gbp(R_PRICE["library2U"]), "__R_UNDER__": "%g" % R_PRICE["panelUnderMm"],
@@ -2056,4 +2080,8 @@ for fname, title, desc, content in PAGES:
 
 with open(os.path.join(OUT, "site", "_headers"), "w") as fh:
     fh.write(HEADERS)
+# While made-to-measure is switched off, old links to those pages land on Tools instead of a 404.
+with open(os.path.join(OUT, "site", "_redirects"), "w") as fh:
+    fh.write("" if SHOW_MADE_TO_MEASURE else "".join(
+        "/%s  /tools.html  302\n/%s  /tools.html  302\n" % (p, p[:-5]) for p in ("drawer-baseplates.html", "rack-faceplates.html")))
 print("; ".join(sizes))

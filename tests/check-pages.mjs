@@ -41,6 +41,11 @@ if (!fs.existsSync(path.join(dir, '_headers'))) fail('_headers missing');
 // every page that prices things carries the same copy of prices.json
 const priceCopies = pages.map((p) => (fs.readFileSync(path.join(dir, p), 'utf8').match(/<script type="application\/json" id="fp-prices">([\s\S]*?)<\/script>/) || [])[1]).filter(Boolean);
 if (priceCopies.length < 3 || new Set(priceCopies).size !== 1) fail('prices block missing or different between pages');
-for (const p of ['drawer-baseplates.html', 'rack-faceplates.html', 'tools.html', 'fit-slice.html']) if (!pages.includes(p)) fail(`${p} missing`);
+for (const p of ['tools.html', 'fit-slice.html']) if (!pages.includes(p)) fail(`${p} missing`);
+// Drawer baseplates and rack faceplates can be switched off (SHOW_MADE_TO_MEASURE in site_build.py).
+// When they are, old links to them must redirect to Tools rather than 404.
+const redirects = fs.existsSync(path.join(dir, '_redirects')) ? fs.readFileSync(path.join(dir, '_redirects'), 'utf8') : '';
+for (const p of ['drawer-baseplates.html', 'rack-faceplates.html'])
+  if (!pages.includes(p) && !redirects.includes(`/${p}  /tools.html`)) fail(`${p} is switched off but has no redirect`);
 console.log(fails ? `${fails} problem(s)` : `OK: ${pages.length} pages checked`);
 process.exit(fails ? 1 : 0);
