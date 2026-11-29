@@ -70,6 +70,7 @@ def stencil_woff2():
 
 LOGO = inline_svg("logo/field-printed_logo.svg", "Field Printed", strip_bg=True, crop=72)
 FAV = inline_svg("logo/field-printed_icon.svg", "Field Printed")
+MARK = inline_svg("logo/field-printed_icon.svg", "Field Printed", strip_bg=True, crop=64)
 ICON_KIT = inline_svg("icons/format_field-kit.svg", "Airsoft kit")
 ICON_FIX = inline_svg("icons/format_fix-it.svg", "Repair parts")
 ICON_DIE = die_icon()
@@ -181,8 +182,8 @@ fieldset.field legend{padding:0;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chip span{display:block;padding:8px 12px;border:1px solid var(--line);background:var(--bg);font-size:14px;cursor:pointer;transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
-.chip:hover span{border-color:var(--muted)}
+.chip>span{display:block;padding:8px 12px;border:1px solid var(--line);background:var(--bg);font-size:14px;cursor:pointer;transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
+.chip:hover>span{border-color:var(--muted)}
 .chip input:checked+span{background:var(--paper);color:var(--bg);border-color:var(--paper);font-weight:600}
 .chip input:focus-visible+span{outline:2px solid var(--yellow);outline-offset:2px}
 .note{margin:0;padding:12px;border-left:3px solid var(--coyote);background:var(--bg);font-size:13px;color:var(--paper)}
@@ -279,10 +280,10 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .err-msg{margin:0;font-size:13px;color:var(--red-text)}
 [aria-invalid=true]{border-color:var(--red)!important}
-fieldset[aria-invalid] .chip span,.chips:has(input[aria-invalid]) span{border-color:var(--red)}
-select{width:100%;font:500 15px/1.4 var(--mono);color:var(--paper);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:12px;appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
-  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+fieldset[aria-invalid] .chip>span,.chips:has(input[aria-invalid]) .chip>span{border-color:var(--red)}
+select{width:100%;font:500 15px/1.4 var(--mono);color:var(--paper);background-color:var(--bg);border:1px solid var(--line);border-radius:0;padding:12px;-webkit-appearance:none;-moz-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23A9A597' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-position:right 14px center;background-size:10px 6px;background-repeat:no-repeat}
 select:focus{outline:none;border-color:var(--yellow)}
 select{padding-right:36px;text-overflow:ellipsis}
 label .opt,.legend .opt,summary .opt{display:inline}
@@ -295,7 +296,7 @@ details.extra summary::before{content:"+";color:var(--yellow);font-weight:700;wi
 details.extra[open] summary::before{content:"−"}
 html[data-device=phone] .ticket form{padding:16px;gap:16px}
 html[data-device=phone] .btn{align-self:stretch;text-align:center}
-html[data-input=touch] .chip span{padding:12px 14px}
+html[data-input=touch] .chip>span{padding:12px 14px}
 
 /* ---------- project gallery */
 .projects{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
@@ -595,7 +596,7 @@ input[type=range]{width:100%;accent-color:var(--yellow)}
 .item .meta b{color:var(--paper);font-weight:600;letter-spacing:.04em}
 .mats{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}
 .mats legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.mats .chip span{padding:7px 10px;font-size:13px}
+.mats .chip>span{padding:7px 10px;font-size:13px}
 .tools .item{padding:14px 16px}
 .tools .item .body{font-size:13px;color:var(--muted)}
 .tools .item h3{font-size:20px}
@@ -648,6 +649,146 @@ input[type=range]{width:100%;accent-color:var(--yellow)}
   .how3 li{font-size:11px;gap:6px}
   .how3 b{width:20px;height:20px}
 }
+
+/* ---------- tailored desktop (>= 860px) and mobile (<= 640px) layouts */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);margin-bottom:-12px}
+.top-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex:none;min-height:44px;padding-right:8px}
+.top-mark{width:30px;height:30px;display:block;flex:none}
+.top-brand span{font:900 20px/1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--paper)}
+.top-brand:hover span{color:var(--yellow)}
+.topbar .top{border-bottom:0;margin-bottom:0}
+.home-hero{display:flex;flex-direction:column;gap:24px}
+.est-inputs{display:flex;flex-direction:column;gap:20px;min-width:0}
+.req-split{display:flex;flex-direction:column;gap:40px}
+.req-aside{display:flex;flex-direction:column;gap:40px;min-width:0}
+.m-side{display:flex;flex-direction:column;min-width:0}
+.fs-split{display:flex;flex-direction:column;gap:40px}
+
+@media (min-width:641px){
+  .wrap{max-width:900px;padding-inline:8px;padding-block:20px 64px;gap:44px}
+  .head .intro{max-width:62ch}
+  .more{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px}
+  .more .act{align-self:center;flex:none}
+  .thumbs{gap:12px}
+  .thumbs a{overflow:hidden}
+  .thumbs img{transition:transform 260ms var(--ease)}
+  .thumbs a:hover img{transform:scale(1.04)}
+}
+
+@media (min-width:860px){
+  body{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+  .wrap,.wrap.wrap-wide{max-width:1120px;padding-inline:0;padding-block:24px 72px;gap:52px}
+  .topbar{padding-bottom:6px;margin-bottom:-8px}
+  .top-mark{width:34px;height:34px}
+  .top-brand span{font-size:23px}
+  .topbar .top{gap:6px;overflow:visible}
+  .topbar .top a{padding:0 14px;font-size:14px}
+  .topbar .top a:first-child{padding-left:14px}
+  h1{font-size:52px}
+  h2{font-size:34px}
+  .head .intro{font-size:16px;max-width:64ch}
+
+  /* homepage: two-column hero + 2x2 action grid + full-width workflow strip */
+  .home-hero{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:32px 48px;align-items:center}
+  .home-hero .mast.compact{flex-direction:column;align-items:flex-start;gap:16px}
+  .home-hero .mast.compact .logo{max-width:440px}
+  .home-hero .mast.compact .hello{font-size:17px;line-height:1.5;max-width:34ch}
+  .home-hero .need{gap:14px}
+  .home-hero .need h1{font-size:32px}
+  .home-hero .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .home-hero .choices a{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;min-height:132px;padding:18px 20px;position:relative}
+  .home-hero .choices .t{font-size:22px;padding-right:24px}
+  .home-hero .choices .d{font-size:13px;line-height:1.45}
+  .home-hero .choices .go{position:absolute;top:18px;right:18px;font-size:16px}
+  .home-hero .how3{grid-column:1/-1;gap:24px;padding:18px 0;border-block:1px dashed var(--line)}
+  .home-hero .how3 li{font-size:13px;gap:12px}
+  .home-hero .how3 b{width:28px;height:28px;font-size:13px}
+  .thumbs{gap:16px}
+  .proof h2{font-size:26px}
+  .links.compact{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .links.compact .link{grid-template-columns:1fr auto;grid-template-rows:auto auto;row-gap:6px;padding:18px 20px;min-height:92px}
+  .links.compact .link .k{grid-column:1;grid-row:1}
+  .links.compact .link .t{grid-column:1;grid-row:2;font-size:22px}
+  .links.compact .link .go{grid-column:2;grid-row:1/span 2}
+
+  /* shop, tools, minis, jobs grids */
+  .approved{grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  #comms .approved{grid-template-columns:repeat(2,1fr);align-items:start}
+  .approved.minis-grid{grid-template-columns:repeat(4,1fr);align-items:stretch}
+  .mtm{gap:16px}
+  .mtm.tools{grid-template-columns:repeat(3,1fr);gap:16px}
+  .tools .item{padding:20px;min-height:176px}
+  .tools .item h3{font-size:22px}
+  .projects{grid-template-columns:repeat(4,1fr);gap:20px 16px}
+  .code-form{max-width:640px}
+  #code-out{max-width:640px}
+  .expect{max-width:920px}
+  .lines{grid-template-columns:repeat(3,1fr);gap:16px}
+  .line.wide{grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .line.wide svg{grid-row:auto;width:56px;height:56px;margin:-4px 0 0 -4px}
+  .line.wide h3{font-size:21px;align-self:auto}
+  .line.wide p{align-self:auto;font-size:13px;color:var(--muted)}
+  .steps.steps-h{grid-template-columns:repeat(3,1fr);gap:20px}
+  .steps.steps-h li{display:flex;flex-direction:column;gap:8px;padding:18px 20px;background:var(--raised);border:1px solid var(--line)}
+
+  /* custom parts: side-by-side estimator and request + guide split */
+  .est-body{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px;align-items:start;padding:24px}
+  .est-out{border-top:0;padding-top:0;border-left:1px dashed var(--line);padding-left:28px;position:sticky;top:24px}
+  .req-split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:36px;align-items:start}
+  .req-aside{position:sticky;top:24px;gap:32px;padding-top:4px}
+  .req-aside section{background:var(--raised);border:1px solid var(--line);padding:20px}
+  .req-aside h2{font-size:26px}
+  .req-aside .steps{margin-top:14px;gap:10px}
+  .req-aside .steps li{grid-template-columns:28px 1fr;gap:8px;font-size:13px}
+
+  /* made to measure: CAD-style side-by-side inputs + live drawing */
+  .m-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch}
+  .m-grid>.ticket-head,.m-grid>.m-order{grid-column:1/-1}
+  .m-inputs{padding:24px;border-right:1px dashed var(--line)}
+  .m-side .m-preview{border-top:0;padding:24px;flex:1;justify-content:center}
+  .m-side .m-result{padding:24px}
+  .m-order form{max-width:780px;padding:24px}
+  .fs-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px;align-items:start}
+  .fs-split .est-body{display:flex;flex-direction:column;gap:20px;padding:20px}
+  .sheet{width:min(500px,100vw)}
+}
+
+@media (max-width:640px){
+  .wrap{padding-block:0 48px;gap:28px}
+  .topbar{position:sticky;top:0;z-index:20;flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(28,31,29,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    margin-inline:calc(max(16px,env(safe-area-inset-left,0px)) * -1);
+    padding-inline:max(16px,env(safe-area-inset-left,0px));margin-bottom:0}
+  .top-brand{min-height:38px;padding:8px 0 2px;gap:8px}
+  .top-mark{width:24px;height:24px}
+  .top-brand span{font-size:18px}
+  .is-home .top-brand{display:none}
+  .topbar .top{gap:0;justify-content:space-between;margin-inline:0;padding-inline:0}
+  .topbar .top a{min-height:44px;padding:0 5px;font-size:12.5px}
+  .topbar .top a:first-child{padding-left:0}
+  .topbar .top a:last-child{padding-right:0}
+  .home-hero{gap:20px}
+  .home-hero .mast.compact{gap:8px}
+  .home-hero .mast.compact .logo{max-width:250px}
+  .home-hero .mast.compact .hello{font-size:14px}
+  .home-hero .need{gap:10px}
+  .home-hero .choices a{padding:12px 14px;min-height:58px}
+  .home-hero .how3{grid-template-columns:1fr;gap:8px;padding:12px 14px;background:var(--raised);border:1px solid var(--line)}
+  .home-hero .how3 li{font-size:12px;gap:10px}
+  .home-hero .how3 b{width:22px;height:22px}
+  .thumbs{grid-template-columns:repeat(2,1fr);gap:10px}
+  .approved{grid-template-columns:1fr}
+  .subnav{gap:6px}
+  .subnav a{padding:8px 11px;font-size:13px;min-height:40px}
+  .jump{gap:6px}
+  .jump a{padding:0 10px;font-size:12.5px;min-height:36px}
+  .tools .item{position:relative;padding:14px 26px 14px 12px}
+  .tools .item:last-child:nth-child(odd){grid-column:1/-1;min-height:auto}
+  .tools .item::after{content:"\\2192";position:absolute;right:10px;bottom:10px;font:500 14px/1 var(--mono);color:var(--muted)}
+  .more .act{align-self:stretch;text-align:center}
+  .acts .act.buy{flex:1;text-align:center}
+  footer{flex-direction:column;gap:6px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 """
 
@@ -658,7 +799,9 @@ def nav(current):
     pages = [("index.html", "Home"), ("shop.html", "Shop"), ("request.html", "Custom parts"), ("tools.html", "Tools"), ("minis.html", "Minis"), ("jobs.html", "Jobs")]
     here = "tools.html" if current in MEASURE_PAGES else current
     links = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == here else "", t) for h, t in pages)
-    return '  <nav class="top" aria-label="Pages">%s</nav>\n' % links
+    mark = MARK.replace('<svg ', '<svg class="top-mark" ', 1)
+    brand = '<a class="top-brand" href="index.html" aria-label="Field Printed home">%s<span>Field Printed</span></a>' % mark
+    return '  <div class="topbar">%s<nav class="top" aria-label="Pages">%s</nav></div>\n' % (brand, links)
 
 
 FOOTER = """  <footer><span>&#169; 2026 Field Printed</span><span>Tested and printed in the UK</span></footer>
@@ -706,25 +849,28 @@ DATA = """  <!-- APPROVED KIT: add one { } block per print that PASSED, separate
 """
 
 HOME = """
-  <header class="mast compact">
-    __LOGO__
-    <p class="hello">Airsoft parts and useful prints, made to order in the UK.</p>
-  </header>
+  <div class="home-hero">
+    <header class="mast compact">
+      __LOGO__
+      <p class="hello">Airsoft parts and useful prints, made to order in the UK.</p>
+    </header>
 
-  <section class="need" aria-labelledby="need-h">
-    <h1 id="need-h">What do you need?</h1>
-    <nav class="choices" aria-label="What do you need?">
-      <a class="primary" href="shop.html"><span class="t">Buy a ready-made part</span><span class="d">Tested kit, priced with UK postage. Order and pay in one go.</span><span class="go" aria-hidden="true">&#8594;</span></a>
-      <a href="request.html#ask-print"><span class="t">Print something I found</span><span class="d">Paste a MakerWorld, Cults3D or Printables link and I quote.</span><span class="go" aria-hidden="true">&#8594;</span></a>
-      <a href="request.html#request"><span class="t">Make or fix a part</span><span class="d">Send a photo and rough sizes. I design it and quote by email.</span><span class="go" aria-hidden="true">&#8594;</span></a>
-      <a href="request.html#estimate"><span class="t">Not sure? Rough price</span><span class="d">Drop in an STL or type the size for a ballpark.</span><span class="go" aria-hidden="true">&#8594;</span></a>
-    </nav>
+    <section class="need" aria-labelledby="need-h">
+      <h1 id="need-h">What do you need?</h1>
+      <nav class="choices" aria-label="What do you need?">
+        <a class="primary" href="shop.html"><span class="t">Buy a ready-made part</span><span class="d">Tested kit, priced with UK postage. Order and pay in one go.</span><span class="go" aria-hidden="true">&#8594;</span></a>
+        <a href="request.html#ask-print"><span class="t">Print something I found</span><span class="d">Paste a MakerWorld, Cults3D or Printables link and I quote.</span><span class="go" aria-hidden="true">&#8594;</span></a>
+        <a href="request.html#request"><span class="t">Make or fix a part</span><span class="d">Send a photo and rough sizes. I design it and quote by email.</span><span class="go" aria-hidden="true">&#8594;</span></a>
+        <a href="request.html#estimate"><span class="t">Not sure? Rough price</span><span class="d">Drop in an STL or type the size for a ballpark.</span><span class="go" aria-hidden="true">&#8594;</span></a>
+      </nav>
+    </section>
+
     <ol class="how3" aria-label="How it works">
       <li><b>1</b>Tell me what you need</li>
       <li><b>2</b>Get a price by email</li>
       <li><b>3</b>Printed, tested, posted</li>
     </ol>
-  </section>
+  </div>
 
   <section class="proof" aria-labelledby="proof-h">
     <div class="proof-head"><h2 id="proof-h">Recent work</h2><a href="jobs.html">All jobs &#8594;</a></div>
@@ -1042,6 +1188,7 @@ REQUEST = """
     <div class="ticket">
       <div class="ticket-head"><span>Estimate</span><span>Not a final price</span></div>
       <div class="est-body">
+        <div class="est-inputs">
         <fieldset class="field">
           <legend class="legend">What have you got?</legend>
           <div class="chips">
@@ -1082,6 +1229,7 @@ REQUEST = """
           <div class="field"><label for="est-design">Design work</label><select id="est-design"></select></div>
           <div class="field"><label for="est-qty">How many?</label><input type="number" id="est-qty" min="1" max="500" value="1" inputmode="numeric"></div>
         </div>
+        </div>
         <div class="est-out" aria-live="polite">
           <p class="hint" id="est-empty">Add a file or a size to see a price.</p>
           <div id="est-result" hidden>
@@ -1097,6 +1245,7 @@ REQUEST = """
     </div>
   </section>
 
+  <div class="req-split">
   <section id="request" aria-labelledby="req-h">
     <p class="label">Tell me what you need</p>
     <h2 id="req-h">Request form</h2>
@@ -1203,6 +1352,7 @@ __FITSLICE__
       </div>
     </div>
   </section>
+  <div class="req-aside">
   <section id="print-link" aria-labelledby="pl-h">
     <p class="label">Found a model online?</p>
     <h2 id="pl-h">Print a link</h2>
@@ -1213,6 +1363,19 @@ __FITSLICE__
     </ol>
     <div class="acts" style="margin-top:16px"><a class="act buy" href="#ask-print">Request a print</a></div>
   </section>
+
+  <section aria-labelledby="how-h">
+    <p class="label">How a request works</p>
+    <h2 id="how-h">Photo in, part out</h2>
+    <ol class="steps">
+      <li><span><b>Send a photo and rough measurements</b> using the <a href="#request">request form</a>. A ruler in the shot helps.</span></li>
+      <li><span><b>I reply by email</b> with a price, or questions if I need more detail.</span></li>
+      <li><span><b>You pay by <a href="https://paypal.me/JoshJamesff">PayPal</a></b> once you're happy with the price, choosing Goods and services. <a href="shop.html">Kit for sale</a> is paid when you order.</span></li>
+      <li><span><b>I design, print and test it,</b> then post it to you.</span></li>
+    </ol>
+  </section>
+  </div>
+  </div>
 
   <section aria-labelledby="make-h">
     <p class="label">Printed parts</p>
@@ -1248,17 +1411,6 @@ __FITSLICE__
         <div class="acts"><a class="act buy" href="#ask-atak">Get in touch</a></div>
       </article>
     </div>
-  </section>
-
-  <section aria-labelledby="how-h">
-    <p class="label">How a request works</p>
-    <h2 id="how-h">Photo in, part out</h2>
-    <ol class="steps">
-      <li><span><b>Send a photo and rough measurements</b> using the <a href="#request">request form</a>. A ruler in the shot helps.</span></li>
-      <li><span><b>I reply by email</b> with a price, or questions if I need more detail.</span></li>
-      <li><span><b>You pay by <a href="https://paypal.me/JoshJamesff">PayPal</a></b> once you're happy with the price, choosing Goods and services. <a href="shop.html">Kit for sale</a> is paid when you order.</span></li>
-      <li><span><b>I design, print and test it,</b> then post it to you.</span></li>
-    </ol>
   </section>
 
 """ + DATA + PRICES_TAG + """
@@ -1426,7 +1578,7 @@ MINIS = """
   <section aria-labelledby="minis-what">
     <p class="label">What I print</p>
     <h2 id="minis-what">Figures, units and bits</h2>
-    <div class="approved">
+    <div class="approved minis-grid">
       <article class="item">
         <h3>Single figures</h3>
         <p class="body">Characters, heroes and centrepiece models, printed one at a time.</p>
@@ -1449,7 +1601,7 @@ MINIS = """
   <section aria-labelledby="minis-how">
     <p class="label">Three steps</p>
     <h2 id="minis-how">How it works</h2>
-    <ol class="steps">
+    <ol class="steps steps-h">
       <li><span><b>Send the file or a link</b> to the model you want, with how many and what scale.</span></li>
       <li><span><b>I check the licence and quote</b> by email. Price depends on size and how many.</span></li>
       <li><span><b>Printed, washed and cured,</b> then posted. Tell me if you want supports removed or left on.</span></li>
@@ -1535,11 +1687,13 @@ DRAWER_PAGE = measure_head("drawer-baseplates.html", "Made to measure", "Drawer 
           </div>
         </fieldset>
       </div>
-      <figure class="m-preview"><div id="m-svg"></div><figcaption id="m-svg-cap"></figcaption></figure>
-      <div class="m-result" aria-live="polite">
-        <div id="m-msgs"></div>
-        <dl class="est-lines" id="m-lines"></dl>
-        <div class="est-total"><span>Total, with UK postage</span><b id="m-total">&#8211;</b></div>
+      <div class="m-side">
+        <figure class="m-preview"><div id="m-svg"></div><figcaption id="m-svg-cap"></figcaption></figure>
+        <div class="m-result" aria-live="polite">
+          <div id="m-msgs"></div>
+          <dl class="est-lines" id="m-lines"></dl>
+          <div class="est-total"><span>Total, with UK postage</span><b id="m-total">&#8211;</b></div>
+        </div>
       </div>
 """ + measure_order("baseplate") + """
     </div>
@@ -1548,7 +1702,7 @@ DRAWER_PAGE = measure_head("drawer-baseplates.html", "Made to measure", "Drawer 
   <section aria-labelledby="dz-how">
     <p class="label">Good to know</p>
     <h2 id="dz-how">How it arrives</h2>
-    <ol class="steps">
+    <ol class="steps steps-h">
       <li><span><b>Big drawers come in tiles</b> of up to 8 by 5 cells. They post flat as a Large Letter where they can, and sit side by side in the drawer.</span></li>
       <li><span><b>Each tile is labelled</b> A1, A2, B1 and so on, matching the picture above.</span></li>
       <li><span><b>Bins are sized to your drawer</b> so they don't foul whatever's above it.</span></li>
@@ -1587,11 +1741,13 @@ RACK_PAGE = measure_head("rack-faceplates.html", "Made to measure", "Rack facepl
         </div>
         <label class="check" for="r-vents"><input type="checkbox" id="r-vents" checked><span>Vent slots in the spare space</span></label>
       </div>
-      <figure class="m-preview"><div id="m-svg"></div><figcaption id="m-svg-cap"></figcaption></figure>
-      <div class="m-result" aria-live="polite">
-        <div id="m-msgs"></div>
-        <dl class="est-lines" id="m-lines"></dl>
-        <div class="est-total"><span>Total, with UK postage</span><b id="m-total">&#8211;</b></div>
+      <div class="m-side">
+        <figure class="m-preview"><div id="m-svg"></div><figcaption id="m-svg-cap"></figcaption></figure>
+        <div class="m-result" aria-live="polite">
+          <div id="m-msgs"></div>
+          <dl class="est-lines" id="m-lines"></dl>
+          <div class="est-total"><span>Total, with UK postage</span><b id="m-total">&#8211;</b></div>
+        </div>
       </div>
 """ + measure_order("faceplate") + """
     </div>
@@ -1600,7 +1756,7 @@ RACK_PAGE = measure_head("rack-faceplates.html", "Made to measure", "Rack facepl
   <section aria-labelledby="rk-how">
     <p class="label">Good to know</p>
     <h2 id="rk-how">Fits a standard 10-inch rack</h2>
-    <ol class="steps">
+    <ol class="steps steps-h">
       <li><span><b>254 mm wide</b> with slotted holes for M5 screws or M6 cage nuts, on the usual 236.5 mm spacing.</span></li>
       <li><span><b>A touch under 1U tall</b> (__R_UNDER__ mm short per panel), like metal panels, so stacked plates don't bind.</span></li>
       <li><span><b>Devices in my library</b> are cheaper because the cut-out is already proven. Anything else I design from your measurements.</span></li>
@@ -1655,7 +1811,7 @@ def fitslice_page():
     </ol>
   </section>
 
-  <div id="fitslice">
+  <div id="fitslice" class="fs-split">
   <section aria-labelledby="fs-cost">
     <p class="label">What it costs</p>
     <h2 id="fs-cost">The slice comes off the bill</h2>
@@ -1884,7 +2040,8 @@ style = fill(STYLE)
 sizes = []
 for fname, title, desc, content in PAGES:
     staff = fname == "staff.html"
-    body = '<main class="wrap%s">\n' % (" wrap-wide" if staff else "") + nav(fname) + fill(content) + FOOTER + "</main>\n"
+    wrap_cls = "wrap wrap-wide" if staff else ("wrap is-home" if fname == "index.html" else "wrap")
+    body = '<main class="%s">\n' % wrap_cls + nav(fname) + fill(content) + FOOTER + "</main>\n"
     robots = '<meta name="robots" content="noindex,nofollow">\n' if staff else ""
     page = ("<!doctype html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n"
