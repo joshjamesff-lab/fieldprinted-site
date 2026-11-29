@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <title>Field Printed - thumbnail template (swap the photo, edit the text)</title>
+  <rect width="1280" height="720" fill="#1C1F1D"/>
+  <path fill="#2A2E2B" d="M480 0H1280V720H480Z"/>
+  <path fill="#EEE9DD" d="M78.34 56H191.83V140H78.34L56 117.66V78.34ZM132.8 110H140.44L140.71 107.05Q140.84 105.64 141.14 104.3Q141.44 102.96 142.85 102.22L144.46 101.35Q145.3 100.88 146.4 100.26Q147.51 99.64 148.55 98.4Q149.59 97.16 150.27 94.9Q150.96 92.64 150.96 88.89V83.86Q150.96 77.06 148.01 73.92Q145.06 70.79 138.36 70.49V78.8Q139.6 79.1 140.25 79.9Q140.91 80.71 140.91 81.98V88.89Q140.91 90.02 140.81 91.11Q140.71 92.2 140.35 93.06Q140 93.91 139.3 94.38L138.16 95.12Q135.78 96.66 134.49 98.27Q133.2 99.88 132.8 101.95Q132.4 104.03 132.6 107.05ZM122.95 91.23H132.66Q132.56 89.12 132.58 86.82Q132.6 84.53 132.73 81.98Q132.8 80.81 133.38 80Q133.97 79.2 135.01 78.87V70.49Q128.78 70.82 125.96 73.96Q123.15 77.09 122.88 83.86Q122.81 85.33 122.83 86.66Q122.85 87.98 122.88 89.14Q122.91 90.29 122.95 91.23ZM130.89 124.81H142.28V115.49H130.89Z"/>
+  <path fill="#F4C21B" d="M78.34 580H984.17V664H78.34L56 641.66V602.34ZM83.22 622C83.22 617.82 79.83 614.44 75.66 614.44C71.48 614.44 68.1 617.82 68.1 622C68.1 626.18 71.48 629.56 75.66 629.56C79.83 629.56 83.22 626.18 83.22 622Z"/>
+  <text x="880.0" y="368.0" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="22" fill="#6b6f6a" text-anchor="middle">HERO PRINT PHOTO</text>
+  <text x="880.0" y="400.0" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="18" fill="#6b6f6a" text-anchor="middle">one object, on Field Black or in use</text>
+  <text x="52" y="330" font-family="Big Shoulders Stencil Display, sans-serif" font-weight="900" font-size="187.5" letter-spacing="5.62" fill="#EEE9DD">TAT OR</text>
+  <text x="52" y="510" font-family="Big Shoulders Stencil Display, sans-serif" font-weight="900" font-size="187.5" letter-spacing="5.62" fill="#EEE9DD">NOT?</text>
+  <text x="93.55" y="637" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="42.98" fill="#1C1F1D">1h42 · 38 g · held 6.4 kg · PASSED</text>
+</svg>

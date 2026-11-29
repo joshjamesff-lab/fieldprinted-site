@@ -1,0 +1,34 @@
+FIELD PRINTED: HOW THE WEBSITE GOES LIVE
+The site lives in this GitHub repo and Netlify is linked to it. Whenever the main branch
+changes, Netlify runs the checks and, if they pass, puts the new version live on
+fieldprinted.co.uk within a couple of minutes. No Terminal, no zips, no dragging.
+
+NORMAL CHANGES
+   Ask Claude. Claude edits the site, runs the checks and pushes the change.
+   - Small fixes go straight to main and are live a couple of minutes later.
+   - Bigger changes come as a pull request. Netlify posts a "Deploy Preview" link on it
+     so you can look first. Press "Merge" on GitHub and it goes live.
+   If a check fails, Netlify doesn't publish and the live site stays as it was.
+
+SEEING WHAT HAPPENED
+   Netlify > delicate-cheesecake-5ed7c1 > Deploys. Each one says Published or Failed.
+
+UNDOING A CHANGE
+   Netlify > Deploys > click the last deploy that looked right > "Publish deploy".
+   That puts it back straight away. Then tell Claude what was wrong.
+   (Netlify keeps publishing new pushes as normal afterwards. To freeze the site while
+   you sort something out, use "Lock to stop auto publishing" on that same page.)
+
+SECRETS
+   STAFF_USERS, STAFF_SESSION_SECRET and NETLIFY_API_TOKEN stay in Netlify only:
+   Site configuration > Environment variables. They are never in this repo or in a chat.
+   To make a new sign-in line: node staff-tools/add-staff-user.mjs <name>  (or ask Claude
+   to run it on your Mac). Paste the result straight into Netlify, then redeploy:
+   Deploys > Trigger deploy > Deploy site.
+
+CHANGING PRICES (no deploy needed)
+   fieldprinted.co.uk/staff > sign in > Prices. Change a number, press Save.
+
+BACKUP: DEPLOYING FROM THE MAC
+   If GitHub or the link ever breaks, deploy.sh still works from a copy of this repo:
+   bash deploy.sh  (needs Node). The next push to main replaces whatever it put live.

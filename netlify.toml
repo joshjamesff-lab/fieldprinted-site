@@ -1,0 +1,14 @@
+# Netlify builds the site from this GitHub repo every time main changes (and makes a
+# preview for every pull request). Nothing goes live unless the build below passes.
+[build]
+  publish = "live-site"
+  functions = "netlify/functions"
+  # Checks only: the pages in live-site are already built (run build.sh and commit live-site
+  # after changing source/). If any check fails, Netlify keeps the current live site.
+  command = "npm run netlify-build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
