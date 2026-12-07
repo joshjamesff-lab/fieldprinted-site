@@ -59,7 +59,7 @@ def stencil_woff2():
     opts.flavor = "woff2"
     opts.layout_features = ["kern"]
     sub = subset.Subsetter(opts)
-    text = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,·?!&-'’£/:×–\"″"
+    text = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,·?!&-'’£/:×–()\"″"
     sub.populate(text=text)
     sub.subset(font)
     buf = io.BytesIO()
@@ -713,7 +713,7 @@ input[type=range]{width:100%;accent-color:var(--yellow)}
 
   /* shop, tools, minis, jobs grids */
   .approved{grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-  #comms .approved{grid-template-columns:repeat(2,1fr);align-items:start}
+  #comms .approved{grid-template-columns:repeat(3,1fr);align-items:stretch}
   .approved.minis-grid{grid-template-columns:repeat(4,1fr);align-items:stretch}
   .mtm{gap:16px}
   .mtm.tools{grid-template-columns:repeat(3,1fr);gap:16px}
@@ -800,6 +800,84 @@ input[type=range]{width:100%;accent-color:var(--yellow)}
 .tool:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 @media (min-width:641px){.toolbox{grid-template-columns:1fr 1fr;gap:16px}.tool{padding:24px;min-height:180px}.tool h2{font-size:28px}.tool p{font-size:15px}}
 @media (max-width:640px){.tool{padding:16px;gap:8px}.tool h2{font-size:21px}.tool p{font-size:13px}.tool .act{align-self:stretch;text-align:center}}
+/* ---------- ATAK watch library (atak-watches.html) */
+.wl-back{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--mono);color:var(--coyote);text-decoration:none;align-self:flex-start;padding:6px 0}
+.wl-back:hover{color:var(--paper)}
+.wl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wl-filters{display:flex;flex-wrap:wrap;gap:8px}
+.wl-filters button{min-height:40px;padding:8px 12px;border:1px solid var(--line);background:var(--raised);color:var(--paper);font:500 13px/1 var(--mono);cursor:pointer;transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
+.wl-filters button:hover{border-color:var(--muted)}
+.wl-filters button[aria-pressed=true]{background:var(--paper);color:var(--bg);border-color:var(--paper);font-weight:700}
+.wl-count{font:500 13px/1 var(--mono);color:var(--muted);margin:0;font-variant-numeric:tabular-nums}
+.wl-deck{background:var(--raised);border:1px solid var(--line);display:flex;flex-direction:column}
+.wl-deck-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px dashed var(--line);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--coyote)}
+.wl-deck-nav{display:flex;align-items:center;gap:8px}
+.wl-pos{color:var(--muted);font-variant-numeric:tabular-nums;min-width:48px;text-align:center}
+.wl-navbtn{min-width:44px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--paper);font:600 14px/1 var(--mono);cursor:pointer;transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
+.wl-navbtn:hover:not([disabled]){border-color:var(--yellow);color:var(--yellow)}
+.wl-navbtn[disabled]{opacity:.35;cursor:default}
+.wl-deck-body{display:grid;grid-template-columns:1fr;gap:20px;padding:20px}
+.wl-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;background:var(--bg);border:1px solid var(--line)}
+.wl-svg{width:176px;height:176px}
+.wl-svg svg{width:100%;height:100%;display:block}
+.wl-hint{margin:0;font:500 11px/1.3 var(--mono);color:var(--muted);text-align:center}
+.wl-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.wl-headrow{display:flex;flex-direction:column;gap:8px}
+.wl-title{font:900 32px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--paper)}
+.wl-pricebar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 14px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--yellow)}
+.wl-price{font:700 20px/1.1 var(--mono);color:var(--paper);font-variant-numeric:tabular-nums}
+.wl-fee{font:500 12px/1.3 var(--mono);color:var(--coyote)}
+.wl-batt{display:flex;flex-direction:column;gap:6px}
+.wl-batt-row{display:flex;justify-content:space-between;gap:8px;font:500 12px/1.2 var(--mono);color:var(--muted)}
+.wl-batt-row b{color:var(--paper);font-weight:700}
+.wl-batt-track{height:8px;background:var(--bg);border:1px solid var(--line)}
+.wl-batt-fill{height:100%;background:var(--yellow);transition:width 220ms var(--ease)}
+.wl-specs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}
+.wl-spec{background:var(--bg);border:1px solid var(--line);padding:8px 10px}
+.wl-spec dt{font:500 11px/1.2 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.wl-spec dd{margin:4px 0 0;font:700 13px/1.3 var(--mono);color:var(--paper)}
+.wl-sub{font:600 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--coyote);margin:2px 0 0}
+.wl-features{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.45;color:var(--paper)}
+.wl-why{margin:0;font-size:14px;line-height:1.55;color:var(--paper)}
+.wl-caveat{margin:0;padding:10px 12px;border-left:3px solid var(--coyote);background:var(--bg);font-size:13px;color:var(--muted)}
+.wl-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:4px}
+.wl-copy-status{font:500 12px/1 var(--mono);color:var(--coyote)}
+.wl-shelf{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.wl-item{text-align:left;background:var(--raised);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;color:var(--paper);font-family:var(--mono);transition:border-color 150ms var(--ease),transform 150ms var(--ease)}
+.wl-item:hover{border-color:var(--muted);transform:translateY(-1px)}
+.wl-item.is-active{border-color:var(--yellow);box-shadow:inset 3px 0 0 var(--yellow)}
+.wl-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.wl-item-code{color:var(--coyote)}
+.wl-item-badge{color:var(--yellow);font-weight:700}
+.wl-item-name{font:900 20px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--paper)}
+.wl-item-meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wl-notes{display:grid;grid-template-columns:1fr;gap:12px}
+.wl-box{background:var(--raised);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:10px}
+.wl-box h3{font:900 22px/1.05 var(--display);letter-spacing:.06em;text-transform:uppercase;margin:0}
+.wl-box p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.wl-box b{color:var(--paper)}
+.wl-box.warn{border-color:var(--red)}
+.wl-box.warn h3{color:var(--red-text)}
+@media (min-width:641px){
+  .wl-specs{grid-template-columns:repeat(3,1fr)}
+  .wl-shelf{grid-template-columns:repeat(2,1fr);gap:12px}
+  .wl-notes{grid-template-columns:1fr 1fr;gap:16px}
+}
+@media (min-width:860px){
+  .wl-deck-body{grid-template-columns:240px minmax(0,1fr);gap:28px;padding:24px;align-items:start}
+  .wl-title{font-size:38px}
+  .wl-shelf{grid-template-columns:repeat(3,1fr);gap:12px}
+}
+@media (max-width:640px){
+  .wl-deck-head{padding:10px 14px;gap:8px}
+  .wl-navbtn{padding:0 10px;min-width:40px;font-size:13px}
+  .wl-deck-body{padding:14px;gap:16px}
+  .wl-title{font-size:26px}
+  .wl-pricebar{flex-direction:column;gap:4px}
+  .wl-batt-row{flex-wrap:wrap}
+  .wl-specs{grid-template-columns:1fr 1fr}
+  .wl-acts .act{flex:1;text-align:center}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 """
 
@@ -811,7 +889,7 @@ MEASURE_PAGES = ("drawer-baseplates.html", "rack-faceplates.html", "fit-slice.ht
 
 def nav(current):
     pages = [("index.html", "Home"), ("shop.html", "Shop"), ("request.html", "Custom parts"), ("tools.html", "Tools"), ("minis.html", "Minis"), ("jobs.html", "Jobs")]
-    here = "tools.html" if current in MEASURE_PAGES else current
+    here = "tools.html" if current in MEASURE_PAGES else ("request.html" if current == "atak-watches.html" else current)
     links = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == here else "", t) for h, t in pages)
     mark = MARK.replace('<svg ', '<svg class="top-mark" ', 1)
     brand = '<a class="top-brand" href="index.html" aria-label="Field Printed home">%s<span>Field Printed</span></a>' % mark
@@ -1425,7 +1503,15 @@ __FITSLICE__
         <p class="spec">Setup help and a team config pack</p>
         <p class="body">I get your team onto ATAK so everyone sees each other on one map: app setup, a config pack for your players and a walkthrough.</p>
         <p class="credit">Quoted by email</p>
-        <div class="acts"><a class="act buy" href="#ask-atak">Get in touch</a></div>
+        <div class="acts"><a class="act buy" href="#ask-atak">Get in touch</a><a class="act" href="atak-watches.html">Watch library</a></div>
+      </article>
+      <article class="item">
+        <span class="pass">NEW</span>
+        <h3>ATAK marshal watches</h3>
+        <p class="spec">Approved Wear OS 5+ watches · setup and updates</p>
+        <p class="body">Glove-friendly radial dial, SOS, canned radio comms and an always-on watch face paired to your Android phone running ATAK.</p>
+        <p class="credit">Used watch + install and maintenance fee</p>
+        <div class="acts"><a class="act buy" href="atak-watches.html">Browse watches</a><a class="act" href="#ask-watch">Get in touch</a></div>
       </article>
     </div>
   </section>
@@ -1977,10 +2063,257 @@ STAFF = """
 """
 
 
+WATCHES_CATALOG = [
+    {
+        "id": "gw4-44",
+        "code": "OPT 01",
+        "badge": "Budget pick",
+        "name": "Galaxy Watch 4 (44 mm)",
+        "shortName": "Watch 4 (44 mm)",
+        "price": "£30–£45",
+        "sizeMm": 44,
+        "batteryMah": 361,
+        "shiftEst": "~14–18 h tethered",
+        "glass": "Gorilla Glass DX+",
+        "controls": "Touch bezel + 2 buttons",
+        "bezel": "smooth",
+        "caseMat": "Aluminium",
+        "caseTone": "#A9A597",
+        "display": "1.4\" AMOLED",
+        "os": "Wear OS 5 / 6",
+        "tags": ["budget"],
+        "features": [
+            "46% larger battery than the 40 mm model at roughly the same used price",
+            "Large 1.4-inch screen gives clear targets for gloved radial taps",
+            "Built-in Samsung double-press Home binding opens MarshalWatch cleanly",
+        ],
+        "why": "Cheapest sensible way into the system. If a watch gets knocked or takes a hit on site, replacing a £30–£45 unit does not hurt. Pair it with a £3 TPU bumper and tempered glass protector.",
+        "caveat": "Skip the 40 mm Watch 4 for new buys — its smaller 247 mAh cell leaves far less shift headroom.",
+    },
+    {
+        "id": "gw4-classic-46",
+        "code": "OPT 02",
+        "badge": "Best value",
+        "name": "Galaxy Watch 4 Classic (46 mm)",
+        "shortName": "Watch 4 Classic",
+        "price": "£45–£65",
+        "sizeMm": 46,
+        "batteryMah": 361,
+        "shiftEst": "~14–18 h tethered",
+        "glass": "Recessed Gorilla DX+",
+        "controls": "Physical rotating bezel",
+        "bezel": "rotating",
+        "caseMat": "Stainless steel",
+        "caseTone": "#EEE9DD",
+        "display": "1.4\" AMOLED",
+        "os": "Wear OS 5 / 6",
+        "tags": ["budget", "bezel"],
+        "features": [
+            "Physical rotating bezel works reliably with wet or thick gloves",
+            "Raised stainless steel rim naturally shields the glass from BB strikes",
+            "Same 361 mAh battery and proven WearTAK compatibility as the 44 mm",
+        ],
+        "why": "The budget sweet spot for £15–£20 more. You get real physical controls in rain or mud and tougher steel protection around the screen without stepping up to flagship pricing.",
+        "caveat": "",
+    },
+    {
+        "id": "gw5-44",
+        "code": "OPT 03",
+        "badge": "Sapphire step-up",
+        "name": "Galaxy Watch 5 (44 mm)",
+        "shortName": "Watch 5 (44 mm)",
+        "price": "£60–£85",
+        "sizeMm": 44,
+        "batteryMah": 410,
+        "shiftEst": "~18–22 h tethered",
+        "glass": "Sapphire crystal",
+        "controls": "Touch bezel + 2 buttons",
+        "bezel": "smooth",
+        "caseMat": "Aluminium",
+        "caseTone": "#B39B70",
+        "display": "1.4\" AMOLED",
+        "os": "Wear OS 5 / 6",
+        "tags": ["sapphire"],
+        "features": [
+            "Sapphire crystal glass resists scratches and direct knocks far better than Watch 4",
+            "410 mAh battery with faster magnetic top-up charging",
+            "Newer sensor stack — no Watch 4 skin-temp crash workaround needed in WearTAK",
+        ],
+        "why": "A clean middle option if you want sapphire glass and extra battery headroom without paying Pro or Classic prices.",
+        "caveat": "",
+    },
+    {
+        "id": "gw6-classic-47",
+        "code": "OPT 04",
+        "badge": "Best all-rounder",
+        "name": "Galaxy Watch 6 Classic (47 mm)",
+        "shortName": "Watch 6 Classic",
+        "price": "£80–£130",
+        "sizeMm": 47,
+        "batteryMah": 425,
+        "shiftEst": "~18–24 h tethered",
+        "glass": "Sapphire crystal",
+        "controls": "Physical rotating bezel",
+        "bezel": "rotating",
+        "caseMat": "Stainless steel",
+        "caseTone": "#EEE9DD",
+        "display": "1.5\" 2000-nit AMOLED",
+        "os": "Wear OS 5 / 6+",
+        "tags": ["bezel", "sapphire"],
+        "features": [
+            "Largest 1.5-inch 2000-nit screen — easy to read in bright direct sunlight",
+            "Combines sapphire glass with a full physical rotating steel bezel",
+            "Years of Samsung Wear OS updates still ahead",
+        ],
+        "why": "The best all-round Samsung marshal watch. Bigger radial targets for gloves, sunlight readability, sapphire protection, and physical bezel control in one unit.",
+        "caveat": "",
+    },
+    {
+        "id": "gw5-pro-45",
+        "code": "OPT 05",
+        "badge": "Milsim tank",
+        "name": "Galaxy Watch 5 Pro (45 mm)",
+        "shortName": "Watch 5 Pro",
+        "price": "£90–£130",
+        "sizeMm": 45,
+        "batteryMah": 590,
+        "shiftEst": "24 h+ tethered",
+        "glass": "Deeply recessed sapphire",
+        "controls": "Touch bezel + 2 buttons",
+        "bezel": "recessed",
+        "caseMat": "Titanium",
+        "caseTone": "#B39B70",
+        "display": "1.4\" AMOLED",
+        "os": "Wear OS 5 / 6",
+        "tags": ["sapphire", "endurance"],
+        "features": [
+            "590 mAh battery — over 60% larger than the Watch 4 (44 mm)",
+            "Titanium body with a raised lip and recessed sapphire glass",
+            "Shrugs off BB hits and rough field handling without an aftermarket bumper",
+        ],
+        "why": "Built for 24-hour weekend games, lead marshals and control. No rotating bezel, but the titanium + sapphire + 590 mAh combo is hard to beat for endurance.",
+        "caveat": "",
+    },
+    {
+        "id": "oneplus-watch-3",
+        "code": "OPT 06",
+        "badge": "Battery king",
+        "name": "OnePlus Watch 3 (46 mm)",
+        "shortName": "OnePlus Watch 3",
+        "price": "£90–£130",
+        "sizeMm": 46,
+        "batteryMah": 631,
+        "shiftEst": "Multi-day tethered",
+        "glass": "Sapphire crystal",
+        "controls": "Rotating crown + button",
+        "bezel": "crown",
+        "caseMat": "Titanium bezel / steel",
+        "caseTone": "#A9A597",
+        "display": "1.5\" LTPO AMOLED",
+        "os": "Wear OS 5",
+        "tags": ["sapphire", "endurance"],
+        "features": [
+            "631 mAh silicon-carbon battery plus low-power RTOS co-processor",
+            "Ships on Wear OS 5 with sapphire glass and titanium bezel",
+            "Rotating crown works cleanly with gloves",
+        ],
+        "why": "Longest battery life of any Wear OS 5 watch if multi-day runtime is your top priority.",
+        "caveat": "Note: Samsung Galaxy Watches remain the primary field-tested platform for WearTAK and double-press Home remapping.",
+    },
+]
+
+ATAK_WATCHES_PAGE = (
+    """
+  <header class="head">
+    <a class="wl-back" href="request.html#comms">&#8592; Back to Comms and ATAK</a>
+    <p class="label">Comms and mapping · MarshalWatch</p>
+    <h1>Approved ATAK watches</h1>
+    <p class="intro">Round Wear OS 5+ watches that run WearTAK and the MarshalWatch glove-friendly launcher. Buy your watch used on eBay UK (Bluetooth-only), then I handle the software install, battery tuning and updates.</p>
+  </header>
+
+  <section aria-labelledby="wl-lib-h">
+    <div class="wl-bar">
+      <div class="wl-filters" id="wl-filters" role="group" aria-label="Filter watches">
+        <button type="button" data-filter="all" aria-pressed="true">All (6)</button>
+        <button type="button" data-filter="budget" aria-pressed="false">Under £70</button>
+        <button type="button" data-filter="bezel" aria-pressed="false">Physical bezel</button>
+        <button type="button" data-filter="sapphire" aria-pressed="false">Sapphire glass</button>
+        <button type="button" data-filter="endurance" aria-pressed="false">24 h+ battery</button>
+      </div>
+      <p class="wl-count" id="wl-count" aria-live="polite">6 watches</p>
+    </div>
+
+    <h2 id="wl-lib-h" class="hp">Watch library viewer</h2>
+    <article class="wl-deck" id="wl-deck" aria-live="polite" style="margin-top:16px">
+      <div class="wl-deck-head">
+        <span id="wl-code">OPT 01</span>
+        <div class="wl-deck-nav">
+          <button type="button" class="wl-navbtn" id="wl-prev" aria-label="Previous watch">&#8249; Prev</button>
+          <span class="wl-pos" id="wl-pos">1 / 6</span>
+          <button type="button" class="wl-navbtn" id="wl-next" aria-label="Next watch">Next &#8250;</button>
+        </div>
+      </div>
+      <div class="wl-deck-body">
+        <div class="wl-visual">
+          <div class="wl-svg" id="wl-svg"></div>
+          <p class="wl-hint">Use Prev / Next, arrow keys or swipe to flick through</p>
+        </div>
+        <div class="wl-main">
+          <div class="wl-headrow">
+            <span class="pass" id="wl-badge">Budget pick</span>
+            <h3 class="wl-title" id="wl-title">Galaxy Watch 4 (44 mm)</h3>
+          </div>
+          <div class="wl-pricebar">
+            <span class="wl-price" id="wl-price">£30–£45 used</span>
+            <span class="wl-fee" id="wl-fee">+ install &amp; maintenance fee</span>
+          </div>
+          <div class="wl-batt">
+            <div class="wl-batt-row"><span>Battery capacity</span><b id="wl-batt-val">361 mAh · ~14–18 h tethered</b></div>
+            <div class="wl-batt-track"><div class="wl-batt-fill" id="wl-batt-fill" style="width:57%"></div></div>
+          </div>
+          <dl class="wl-specs" id="wl-specs"></dl>
+          <p class="wl-sub">What you get</p>
+          <ul class="wl-features" id="wl-features"></ul>
+          <p class="wl-sub">Why pick this one</p>
+          <p class="wl-why" id="wl-why"></p>
+          <p class="wl-caveat" id="wl-caveat" hidden></p>
+          <div class="wl-acts">
+            <a class="act buy" id="wl-ask" href="request.html#ask-watch-gw4-44">Ask about this watch</a>
+            <button type="button" class="act" id="wl-copy">Copy watch link</button>
+            <span class="wl-copy-status" id="wl-copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="wl-shelf" id="wl-shelf" role="region" aria-label="All matching watches"></div>
+  </section>
+
+  <section class="wl-notes" aria-label="Install package and buying checklist">
+    <div class="wl-box">
+      <p class="label">Software package</p>
+      <h3>Install and maintenance fee</h3>
+      <p>Added on top of your used watch cost. Covers full field prep: <b>WearTAK</b> install, <b>MarshalWatch</b> glove-friendly radial launcher and always-on watch face, Watch 4 battery debloat and sensor fix, Android 14–16 background permission grants, <b>OpenTAKServer</b> enrollment and ongoing software updates.</p>
+      <div class="acts"><a class="act buy" href="request.html#ask-watch">Enquire about watch setup</a></div>
+    </div>
+    <div class="wl-box warn">
+      <p class="label">Check before bidding on eBay</p>
+      <h3>Watches to avoid</h3>
+      <p><b>Galaxy Watch 3 / Active 2</b> (Tizen OS, cannot run WearTAK) · <b>TicWatch Pro 3 / 5</b> (stuck on Wear OS 3/4, below API 34) · <b>Pixel Watch</b> (exposed domed glass breaks on BB hits) · <b>Watch 4 40 mm / FE</b> (small 247 mAh battery) · <b>Garmin / Apple Watch</b>. Always buy <b>Bluetooth-only</b>, unlocked (no Google/Samsung FRP lock), with a charging puck.</p>
+    </div>
+  </section>
+
+  <script type="application/json" id="watches-data">"""
+    + json.dumps(WATCHES_CATALOG, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    + """</script>
+"""
+)
+
 PAGES = [
     ("index.html", TITLE, DESC, HOME),
     ("shop.html", "Shop | Field Printed", "Airsoft parts printed to order in PETG and carbon-fibre PETG. Order, then pay by PayPal.", SHOP),
     ("request.html", "Custom parts | Field Printed", "Request a custom 3D-printed part, a Meshtastic node or ATAK team setup.", REQUEST),
+    ("atak-watches.html", "Approved ATAK watches | Field Printed", "Flick through approved used Wear OS 5+ watches for ATAK and MarshalWatch field deployment, with UK prices and specs.", ATAK_WATCHES_PAGE),
     ("minis.html", "Miniatures | Field Printed", "Resin-printed miniatures for tabletop wargames: single figures, units, bits and bases, printed to order.", MINIS),
     ("tools.html", "Tools | Field Printed", "Get a rough price for a 3D-printed part, print a model you found, test the fit first or reorder a part.", TOOLS_PAGE),
     ("fit-slice.html", "Fit-slice first | Field Printed", "Test print of just the part that has to fit, credited to your order. Report how it fits.", fitslice_page()),
@@ -2002,7 +2335,7 @@ def js(name):
 
 check_projects(os.path.join(HERE, "..", "photos"))
 HEAD_JS = "<script>" + js("device.js") + "</script>"
-EXTRA_JS = {"request.html": ["quote.js"], "shop.html": ["reorder.js"], "drawer-baseplates.html": ["measure.js"], "rack-faceplates.html": ["measure.js"], "fit-slice.html": ["fitslice.js"]}
+EXTRA_JS = {"request.html": ["quote.js"], "shop.html": ["reorder.js"], "atak-watches.html": ["watches.js"], "drawer-baseplates.html": ["measure.js"], "rack-faceplates.html": ["measure.js"], "fit-slice.html": ["fitslice.js"]}
 
 
 def page_script(fname):
