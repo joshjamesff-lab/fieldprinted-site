@@ -103,8 +103,8 @@
     posEl.textContent = (idx + 1) + ' / ' + filtered.length;
     badgeEl.textContent = w.badge;
     titleEl.textContent = w.name;
-    priceEl.textContent = w.price + ' used';
-    feeEl.textContent = '+ install & maintenance fee';
+    priceEl.textContent = w.allIn || (w.price + ' used');
+    feeEl.textContent = w.price + ' used watch + £20 setup & updates';
 
     var pct = Math.min(100, Math.round((w.batteryMah / 631) * 100));
     battFill.style.width = pct + '%';
@@ -162,7 +162,7 @@
       top.appendChild(el('span', 'wl-item-badge', w.badge));
       btn.appendChild(top);
       btn.appendChild(el('span', 'wl-item-name', w.name));
-      btn.appendChild(el('span', 'wl-item-meta', w.price + ' · ' + w.batteryMah + ' mAh · ' + w.controls));
+      btn.appendChild(el('span', 'wl-item-meta', (w.allIn || w.price) + ' · ' + w.batteryMah + ' mAh · ' + w.controls));
       btn.addEventListener('click', function () {
         idx = i;
         renderActive(true);

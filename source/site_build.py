@@ -1510,7 +1510,7 @@ __FITSLICE__
         <h3>ATAK marshal watches</h3>
         <p class="spec">Approved Wear OS 5+ watches · setup and updates</p>
         <p class="body">Glove-friendly radial dial, SOS, canned radio comms and an always-on watch face paired to your Android phone running ATAK.</p>
-        <p class="credit">Used watch + install and maintenance fee</p>
+        <p class="credit">Used watch + £20 setup and updates</p>
         <div class="acts"><a class="act buy" href="atak-watches.html">Browse watches</a><a class="act" href="#ask-watch">Get in touch</a></div>
       </article>
     </div>
@@ -2071,6 +2071,7 @@ WATCHES_CATALOG = [
         "name": "Galaxy Watch 4 (44 mm)",
         "shortName": "Watch 4 (44 mm)",
         "price": "£30–£45",
+        "allIn": "~£50–£65 all-in",
         "sizeMm": 44,
         "batteryMah": 361,
         "shiftEst": "~14–18 h tethered",
@@ -2097,6 +2098,7 @@ WATCHES_CATALOG = [
         "name": "Galaxy Watch 4 Classic (46 mm)",
         "shortName": "Watch 4 Classic",
         "price": "£45–£65",
+        "allIn": "~£65–£85 all-in",
         "sizeMm": 46,
         "batteryMah": 361,
         "shiftEst": "~14–18 h tethered",
@@ -2123,6 +2125,7 @@ WATCHES_CATALOG = [
         "name": "Galaxy Watch 5 (44 mm)",
         "shortName": "Watch 5 (44 mm)",
         "price": "£60–£85",
+        "allIn": "~£80–£105 all-in",
         "sizeMm": 44,
         "batteryMah": 410,
         "shiftEst": "~18–22 h tethered",
@@ -2149,6 +2152,7 @@ WATCHES_CATALOG = [
         "name": "Galaxy Watch 6 Classic (47 mm)",
         "shortName": "Watch 6 Classic",
         "price": "£80–£130",
+        "allIn": "~£100–£150 all-in",
         "sizeMm": 47,
         "batteryMah": 425,
         "shiftEst": "~18–24 h tethered",
@@ -2175,6 +2179,7 @@ WATCHES_CATALOG = [
         "name": "Galaxy Watch 5 Pro (45 mm)",
         "shortName": "Watch 5 Pro",
         "price": "£90–£130",
+        "allIn": "~£110–£150 all-in",
         "sizeMm": 45,
         "batteryMah": 590,
         "shiftEst": "24 h+ tethered",
@@ -2201,6 +2206,7 @@ WATCHES_CATALOG = [
         "name": "OnePlus Watch 3 (46 mm)",
         "shortName": "OnePlus Watch 3",
         "price": "£90–£130",
+        "allIn": "~£110–£150 all-in",
         "sizeMm": 46,
         "batteryMah": 631,
         "shiftEst": "Multi-day tethered",
@@ -2264,8 +2270,8 @@ ATAK_WATCHES_PAGE = (
             <h3 class="wl-title" id="wl-title">Galaxy Watch 4 (44 mm)</h3>
           </div>
           <div class="wl-pricebar">
-            <span class="wl-price" id="wl-price">£30–£45 used</span>
-            <span class="wl-fee" id="wl-fee">+ install &amp; maintenance fee</span>
+            <span class="wl-price" id="wl-price">~£50–£65 all-in</span>
+            <span class="wl-fee" id="wl-fee">£30–£45 used watch + £20 setup &amp; updates</span>
           </div>
           <div class="wl-batt">
             <div class="wl-batt-row"><span>Battery capacity</span><b id="wl-batt-val">361 mAh · ~14–18 h tethered</b></div>
@@ -2291,9 +2297,9 @@ ATAK_WATCHES_PAGE = (
 
   <section class="wl-notes" aria-label="Install package and buying checklist">
     <div class="wl-box">
-      <p class="label">Software package</p>
-      <h3>Install and maintenance fee</h3>
-      <p>Added on top of your used watch cost. Covers full field prep: <b>WearTAK</b> install, <b>MarshalWatch</b> glove-friendly radial launcher and always-on watch face, Watch 4 battery debloat and sensor fix, Android 14–16 background permission grants, <b>OpenTAKServer</b> enrollment and ongoing software updates.</p>
+      <p class="label">Software package · £20 per watch</p>
+      <h3>£20 setup and maintenance</h3>
+      <p>One-off fee on top of your used watch (you buy the watch direct, zero markup on hardware). Covers full field prep: <b>WearTAK</b> install, <b>MarshalWatch</b> glove-friendly radial launcher and always-on watch face, Watch 4 battery debloat and sensor fix, Android 14–16 background permission grants, <b>OpenTAKServer</b> enrollment and ongoing software updates.</p>
       <div class="acts"><a class="act buy" href="request.html#ask-watch">Enquire about watch setup</a></div>
     </div>
     <div class="wl-box warn">
