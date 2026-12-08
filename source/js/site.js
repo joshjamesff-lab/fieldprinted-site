@@ -465,9 +465,18 @@
   var ASK = {
     'ask-meshtastic': 'Enquiry: Meshtastic nodes\nHow many nodes: \nPhones (Android or iPhone): \nWhere you play: ',
     'ask-atak': 'Enquiry: ATAK team setup\nTeam size: \nPhones (Android or iPhone): \nRadios or Meshtastic already in use: ',
+    'ask-watch': 'Enquiry: ATAK watch setup\nWatch model (or still choosing): \nAlready bought the watch (yes or no): \nPhone model (Android): ',
     'ask-slice': 'Fit-slice first, please\nWhat it has to fit: \nThe part that matters most (hole, clip, slot): ',
     'ask-print': 'Print request\nHow many: \nColour and material, if you mind: \nAnything to change (size, scale): ',
     'ask-minis': 'Enquiry: Resin miniatures\nModel or file link: \nHow many: \nScale (28 mm, 32 mm or other): \nSupports removed or left on: '
+  };
+  var WATCH_NAMES = {
+    'gw4-44': 'Galaxy Watch 4 (44 mm)',
+    'gw4-classic-46': 'Galaxy Watch 4 Classic (46 mm)',
+    'gw5-44': 'Galaxy Watch 5 (44 mm)',
+    'gw6-classic-47': 'Galaxy Watch 6 Classic (47 mm)',
+    'gw5-pro-45': 'Galaxy Watch 5 Pro (45 mm)',
+    'oneplus-watch-3': 'OnePlus Watch 3 (46 mm)'
   };
   // #like-<job id> from a Jobs album, #reorder-<part code> from the shop's part-code lookup
   var jobsIndex = {}; try { jobsIndex = JSON.parse((byId('jobs-index') || {}).textContent || '{}'); } catch (e) { jobsIndex = {}; }
@@ -475,9 +484,11 @@
   function dynamicAsk(h) {
     var m = /^reorder-(FP-[A-Z]{3}-\d{4}(?:-R\d{1,2})?)$/.exec(h);
     if (m) return 'Reorder: ' + m[1] + '\nHow many: \nSame material and colour as last time (yes or say what to change): ';
+    var wm = /^ask-watch-([a-z0-9-]+)$/.exec(h);
+    if (wm && WATCH_NAMES[wm[1]]) return 'Enquiry: ATAK watch setup\nWatch model: ' + WATCH_NAMES[wm[1]] + '\nAlready bought the watch (yes or no): \nPhone model (Android): ';
     return ASK[h];
   }
-  function isTemplate(v) { v = (v || '').trim(); return !v || /^Reorder: FP-[A-Z]{3}-\d{4}(-R\d{1,2})?\nHow many: \nSame material and colour as last time \(yes or say what to change\):$/.test(v) || Object.keys(ASK).some(function (k) { return ASK[k].trim() === v; }); }
+  function isTemplate(v) { v = (v || '').trim(); return !v || /^Reorder: FP-[A-Z]{3}-\d{4}(-R\d{1,2})?\nHow many: \nSame material and colour as last time \(yes or say what to change\):$/.test(v) || /^Enquiry: ATAK watch setup\nWatch model: .+\nAlready bought the watch \(yes or no\): \nPhone model \(Android\):$/.test(v) || Object.keys(ASK).some(function (k) { return ASK[k].trim() === v; }); }
   function pick(id) { var r = byId(id); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }
   function toForm() {
     byId('request').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
