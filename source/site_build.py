@@ -879,6 +879,221 @@ input[type=range]{width:100%;accent-color:var(--yellow)}
   .wl-acts .act{flex:1;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ==========================================================================
+   ELEVATED WORKSHOP / KIT-TAG OVERHAUL
+   - Inter for clean, scannable prose & labels
+   - IBM Plex Mono reserved for specs, part codes, prices, measurements & tags
+   - FP Stencil for bold workshop headings
+   ========================================================================== */
+:root{
+  --bg:#171A18; --raised:#202421; --raised-2:#282D29; --line:#333934; --line-hi:#4E5650; --grid:#1E221F;
+  --paper:#F0ECE1; --muted:#ABA89D; --coyote:#C2AA7E; --olive:#5A6332;
+  --yellow:#F4C21B; --yellow-hi:#FAD046; --ink-on-yellow:#171A18;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+body{font:400 15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,.body,.intro,.hint,.note,.privacy,.rule,.fits,.al-summary,.al-notes,.tool p,.wl-why,.wl-features,.wl-box p{font-family:var(--sans)}
+.label,.k,.pass,.badge,.spec,.meta,.code,.price,.ticket-head,.steps li::before,.how3 b,.proj-n,.al-count,.al-spec,.spec-table,.est-line dd,.est-total b,.stat b,.co-total b{font-family:var(--mono)}
+.label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+h1,h2,h3{letter-spacing:.05em}
+.head{gap:10px}
+.head .intro{font-size:16px;line-height:1.55;color:var(--muted);max-width:60ch}
+input[type=text],input[type=email],input[type=number],input[type=url],input[type=password],textarea,select{
+  font-family:var(--sans);font-size:15px;border-color:var(--line);background-color:var(--bg)}
+input[type=number],#code-in{font-family:var(--mono)}
+.field>label,.field>.legend{font:600 14px/1.35 var(--sans);color:var(--paper)}
+.chip>span{font-family:var(--sans);font-size:14px;font-weight:500}
+.check{font-family:var(--sans)}
+.act{font:600 13.5px/1.2 var(--sans);padding:10px 15px;transition:border-color 150ms var(--ease),background-color 150ms var(--ease),transform 120ms var(--ease)}
+.act.buy{background:var(--yellow);color:var(--ink-on-yellow);border-color:var(--yellow);font-weight:700}
+.act.buy:hover{background:var(--yellow-hi);border-color:var(--yellow-hi)}
+.more{background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--coyote)}
+.more p{font-size:15px;color:var(--paper)}
+
+/* streamlined top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-block:4px 10px;margin-bottom:0}
+.topbar-right{display:flex;align-items:center;gap:12px;min-width:0}
+.top-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex:none;min-height:44px}
+.top-brand span{font:900 22px/1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--paper)}
+.top-mark{width:32px;height:32px;display:block;flex:none}
+.topbar .top{display:flex;align-items:center;gap:4px;border-bottom:0;margin-bottom:0}
+.topbar .top a{font:500 14px/1 var(--sans);color:var(--muted);padding:0 12px;min-height:42px}
+.topbar .top a:hover,.topbar .top a[aria-current=page]{color:var(--paper)}
+.top-cta{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 18px 0 22px;background:var(--yellow);color:var(--ink-on-yellow);
+  font:900 17px/1 var(--display);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;flex:none;
+  clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px),0 10px);
+  transition:background-color 150ms var(--ease),transform 120ms var(--ease)}
+.top-cta:hover{background:var(--yellow-hi);transform:translateY(-1px)}
+
+/* structured workshop footer */
+.site-foot{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px 24px;border-top:1px solid var(--line);padding-top:32px;font-size:13.5px;color:var(--muted)}
+.sf-brand{display:flex;flex-direction:column;gap:8px}
+.sf-brand .top-brand{min-height:auto;padding:0}
+.sf-brand p{margin:0;font-size:13px;color:var(--muted);max-width:30ch}
+.sf-copy{font:500 11.5px/1.4 var(--mono);color:var(--faint);margin-top:4px}
+.sf-col{display:flex;flex-direction:column;gap:8px}
+.sf-col b{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--coyote);margin-bottom:2px}
+.sf-col a{text-decoration:none;color:var(--muted);font-size:13.5px;line-height:1.4;transition:color 150ms var(--ease)}
+.sf-col a:hover{color:var(--paper)}
+
+/* homepage: editorial workbench hero + photo mosaic + 3 clear paths */
+.hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hero-copy .logo{width:100%;max-width:360px;height:auto;display:block}
+.hero-copy h1{font-size:40px;line-height:1;margin:4px 0 0;color:var(--paper)}
+.hero-lead{margin:0;font-size:16px;line-height:1.55;color:var(--muted);max-width:46ch}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;width:100%}
+.hero-acts .btn{font-size:20px;padding:15px 24px 15px 30px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border:1px solid var(--line-hi);background:var(--raised);color:var(--paper);
+  font:600 14.5px/1 var(--sans);text-decoration:none;transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
+.btn-sec:hover{border-color:var(--paper);background:var(--raised-2)}
+.hero-meta{margin:4px 0 0;font:500 12px/1.5 var(--mono);color:var(--coyote);letter-spacing:.04em}
+
+.hero-mosaic{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hm-card{position:relative;display:block;overflow:hidden;border:1px solid var(--line);background:var(--raised);aspect-ratio:4/3;text-decoration:none;transition:border-color 150ms var(--ease)}
+.hm-card.hm-big{grid-column:1/-1;aspect-ratio:16/10}
+.hm-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 320ms var(--ease)}
+.hm-card:hover{border-color:var(--paper)}
+.hm-card:hover img{transform:scale(1.03)}
+.hm-tag{position:absolute;left:0;bottom:0;background:rgba(23,26,24,.9);color:var(--paper);font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 12px 7px 10px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.hm-card.hm-big .hm-tag{background:var(--yellow);color:var(--ink-on-yellow)}
+
+.paths-sec{display:flex;flex-direction:column;gap:16px}
+.paths{display:grid;grid-template-columns:1fr;gap:12px}
+.path-card{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--paper);
+  transition:border-color 150ms var(--ease),transform 150ms var(--ease),background-color 150ms var(--ease)}
+.path-card:hover{border-color:var(--paper);background:var(--raised-2);transform:translateY(-2px)}
+.path-card.is-primary{border-color:rgba(244,194,27,.55);background:linear-gradient(180deg,rgba(244,194,27,.07),var(--raised) 55%)}
+.path-card.is-primary:hover{border-color:var(--yellow)}
+.path-num{font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--coyote)}
+.path-card.is-primary .path-num{color:var(--yellow)}
+.path-card h3{font:900 26px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;margin:0}
+.path-card p{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.path-go{margin-top:auto;padding-top:6px;font:600 13.5px/1 var(--sans);color:var(--paper);display:inline-flex;align-items:center;gap:6px}
+.path-card.is-primary .path-go{color:var(--yellow)}
+
+.how-band{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;margin:0;padding:18px 20px;background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--yellow)}
+.how-band li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.how-band b{font:700 13px/1 var(--mono);color:var(--yellow);display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(244,194,27,.45)}
+.how-band strong{display:block;font:600 14.5px/1.3 var(--sans);color:var(--paper)}
+.how-band span{display:block;font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+
+.work-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ws-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--paper)}
+.ws-pic{position:relative;display:block;aspect-ratio:1/1;border:1px solid var(--line);background:var(--raised);overflow:hidden;transition:border-color 150ms var(--ease)}
+.ws-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 300ms var(--ease)}
+.ws-card:hover .ws-pic{border-color:var(--paper)}
+.ws-card:hover .ws-pic img{transform:scale(1.04)}
+.ws-card span.ws-t{font:500 13.5px/1.35 var(--sans);color:var(--muted)}
+.ws-card:hover span.ws-t{color:var(--paper)}
+
+.extras-band{display:grid;grid-template-columns:1fr;gap:12px}
+.extra-card{display:flex;flex-direction:column;gap:8px;padding:20px 22px;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--paper);transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
+.extra-card:hover{border-color:var(--paper);background:var(--raised-2)}
+.extra-card h3{font:900 24px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;margin:2px 0 0}
+.extra-card p{margin:0;font-size:14px;line-height:1.5;color:var(--muted);max-width:48ch}
+.extra-card .path-go{margin-top:4px;font-size:13.5px}
+
+/* shop: intentional technical spec-plate header for items awaiting photos */
+.spec-plate{margin:-20px -20px 4px;aspect-ratio:16/9;background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;
+  border-bottom:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.spec-plate::before{content:"";position:absolute;top:0;right:0;width:28px;height:28px;background:linear-gradient(225deg,var(--yellow) 50%,transparent 50%);opacity:.85}
+.sp-top,.sp-bot{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sp-code{color:var(--coyote)}
+.sp-mid{display:flex;flex-direction:column;gap:4px;padding:6px 0}
+.sp-mid strong{font:900 32px/1 var(--display);letter-spacing:.06em;color:var(--paper)}
+.sp-mid span{font:500 12.5px/1.35 var(--mono);color:var(--muted)}
+.sp-bot{border-top:1px dashed var(--line);padding-top:10px;font-size:10.5px}
+.approved .item{padding:20px;gap:12px}
+#approved .approved{align-items:stretch}
+.reorder-box{background:var(--raised);border:1px solid var(--line);padding:24px;max-width:740px}
+.reorder-box h2{margin-top:6px}
+
+/* custom & quote: guided 3-path mode switcher + collapsible ballpark drawer */
+.flow-root{display:flex;flex-direction:column;gap:32px}
+.flow-tabs{display:grid;grid-template-columns:1fr;gap:10px}
+.flow-btn{text-align:left;display:flex;flex-direction:column;gap:6px;padding:16px 18px;background:var(--raised);border:1px solid var(--line);color:var(--paper);cursor:pointer;
+  transition:border-color 150ms var(--ease),background-color 150ms var(--ease),transform 120ms var(--ease)}
+.flow-btn:hover{border-color:var(--line-hi);background:var(--raised-2)}
+.flow-btn[aria-pressed=true]{border-color:var(--yellow);background:linear-gradient(180deg,rgba(244,194,27,.1),var(--raised) 70%);box-shadow:inset 3px 0 0 var(--yellow)}
+.flow-btn .fb-k{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--coyote)}
+.flow-btn[aria-pressed=true] .fb-k{color:var(--yellow)}
+.flow-btn .fb-t{font:900 22px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.flow-btn .fb-d{font:400 13.5px/1.4 var(--sans);color:var(--muted)}
+#flow-root[data-flow=custom] label.chip:has(#cat-comms),#flow-root[data-flow=custom] label.chip:has(#cat-print){display:none}
+
+.est-drawer{background:var(--raised);border:1px solid var(--line)}
+.est-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;user-select:none}
+.est-drawer>summary::-webkit-details-marker{display:none}
+.est-drawer>summary:hover{background:var(--raised-2)}
+.est-sum-copy{display:flex;flex-direction:column;gap:3px}
+.est-sum-copy b{font:900 22px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--paper)}
+.est-sum-copy span{font:400 13.5px/1.4 var(--sans);color:var(--muted)}
+.est-pill{flex:none;font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--line-hi);color:var(--paper);background:var(--bg)}
+.est-drawer[open]>summary{border-bottom:1px dashed var(--line)}
+.est-drawer[open] .est-pill{border-color:var(--yellow);color:var(--yellow)}
+.est-drawer .ticket{margin-top:0;border:0}
+.est-drawer .ticket-head{display:none}
+.aside-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--muted)}
+.aside-list li{display:flex;gap:10px;align-items:flex-start}
+.aside-list svg{width:28px;height:28px;flex:none;margin-top:1px}
+.aside-list strong{color:var(--paper);font-weight:600;display:block}
+
+/* desktop overrides (>= 860px) */
+@media (min-width:860px){
+  .topbar{padding-block:6px 14px}
+  .topbar .top a{padding:0 14px;font-size:14.5px}
+  .hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-top:8px}
+  .hero-copy .logo{max-width:400px}
+  .hero-copy h1{font-size:48px}
+  .hero-lead{font-size:16.5px}
+  .hero-acts{width:auto}
+  .hero-mosaic{grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:12px}
+  .hm-card.hm-big{grid-column:1;grid-row:1/span 2;aspect-ratio:auto;min-height:360px}
+  .hm-card{aspect-ratio:4/3}
+  .paths{grid-template-columns:repeat(3,1fr);gap:16px}
+  .path-card{padding:24px;min-height:220px}
+  .how-band{grid-template-columns:repeat(3,1fr);gap:24px;padding:22px 24px}
+  .work-strip{grid-template-columns:repeat(4,1fr);gap:16px}
+  .extras-band{grid-template-columns:1fr 1fr;gap:16px}
+  .flow-tabs{grid-template-columns:repeat(3,1fr);gap:14px}
+  .flow-btn{padding:18px 20px}
+  #comms .approved{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .steps.steps-5{grid-template-columns:repeat(5,1fr);gap:12px}
+  .steps.steps-5 li{display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--raised);border:1px solid var(--line);font-size:13.5px}
+}
+
+/* mobile overrides (<= 640px) */
+@media (max-width:640px){
+  .topbar{padding-block:6px 0;gap:0}
+  .topbar-right{width:100%}
+  .top-cta{display:none}
+  .is-home .top-brand{display:inline-flex}
+  .top-brand{min-height:36px;padding:6px 0 4px}
+  .top-mark{width:24px;height:24px}
+  .top-brand span{font-size:18px}
+  .topbar .top{width:100%;justify-content:space-between;gap:0}
+  .topbar .top a{font-size:13px;padding:0 4px;min-height:42px}
+  .hero{gap:22px}
+  .hero-copy .logo{max-width:240px}
+  .hero-copy h1{font-size:34px}
+  .hero-lead{font-size:15px}
+  .hero-acts{flex-direction:column}
+  .hero-acts .btn,.hero-acts .btn-sec{width:100%;justify-content:center;text-align:center}
+  .hero-mosaic{gap:8px}
+  .hm-card.hm-big{aspect-ratio:16/10}
+  .path-card{padding:18px}
+  .path-card h3{font-size:23px}
+  .reorder-box{padding:18px}
+  .est-drawer>summary{padding:14px 16px;flex-wrap:wrap;gap:10px}
+  .est-sum-copy b{font-size:19px}
+  .site-foot{grid-template-columns:1fr 1fr;gap:22px 16px;padding-top:24px}
+  .sf-brand{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 """
 
 # Drawer baseplates (Gridfinity) and 10-inch rack faceplates are switched off for now (Josh, 29 Nov 2026).
@@ -888,15 +1103,44 @@ MEASURE_PAGES = ("drawer-baseplates.html", "rack-faceplates.html", "fit-slice.ht
 
 
 def nav(current):
-    pages = [("index.html", "Home"), ("shop.html", "Shop"), ("request.html", "Custom parts"), ("tools.html", "Tools"), ("minis.html", "Minis"), ("jobs.html", "Jobs")]
-    here = "tools.html" if current in MEASURE_PAGES else ("request.html" if current == "atak-watches.html" else current)
+    pages = [("shop.html", "Shop"), ("request.html", "Custom & Quote"), ("minis.html", "Minis"), ("jobs.html", "Recent work")]
+    here = "request.html" if current == "atak-watches.html" else current
     links = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == here else "", t) for h, t in pages)
     mark = MARK.replace('<svg ', '<svg class="top-mark" ', 1)
     brand = '<a class="top-brand" href="index.html" aria-label="Field Printed home">%s<span>Field Printed</span></a>' % mark
-    return '  <div class="topbar">%s<nav class="top" aria-label="Pages">%s</nav></div>\n' % (brand, links)
+    cta = '<a class="top-cta" href="request.html#request">Get a quote</a>'
+    return '  <div class="topbar">%s<div class="topbar-right"><nav class="top" aria-label="Pages">%s</nav>%s</div></div>\n' % (brand, links, cta)
 
 
-FOOTER = """  <footer><span>&#169; 2026 Field Printed</span><span>Tested and printed in the UK</span></footer>
+FOOTER = """  <footer class="site-foot">
+    <div class="sf-brand">
+      <a class="top-brand" href="index.html" aria-label="Field Printed home">__MARK_FOOT__<span>Field Printed</span></a>
+      <p>Tested 3D-printed airsoft kit, tabletop accessories and custom repair parts, printed to order in the UK.</p>
+      <span class="sf-copy">&#169; 2026 Field Printed &#183; UK postage</span>
+    </div>
+    <div class="sf-col">
+      <b>Pages</b>
+      <a href="shop.html">Shop ready-made</a>
+      <a href="request.html">Custom &amp; Quote</a>
+      <a href="minis.html">Resin miniatures</a>
+      <a href="jobs.html">Recent work</a>
+    </div>
+    <div class="sf-col">
+      <b>Tools &amp; Specs</b>
+      <a href="tools.html">All tools</a>
+      <a href="request.html#estimate">Rough price calculator</a>
+      <a href="fit-slice.html">Fit-slice first</a>
+      <a href="shop.html#reorder">Reorder by part code</a>
+      <a href="shop.html#specs">Tolerances &amp; materials</a>
+      <a href="atak-watches.html">ATAK watch library</a>
+    </div>
+    <div class="sf-col">
+      <b>Elsewhere</b>
+      <a class="link-x" href="https://www.youtube.com/@FieldPrinted" data-name="YouTube">YouTube &#8599;</a>
+      <a class="link-x" href="https://www.ebay.co.uk/usr/fieldprinted" data-name="eBay">eBay &#8599;</a>
+      <a class="link-x" href="https://makerworld.com/en/@bfjim" data-name="MakerWorld">MakerWorld &#8599;</a>
+    </div>
+  </footer>
 """
 
 LIGHTBOX = """
@@ -941,47 +1185,95 @@ DATA = """  <!-- APPROVED KIT: add one { } block per print that PASSED, separate
 """
 
 HOME = """
-  <div class="home-hero">
-    <header class="mast compact">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-copy">
       __LOGO__
-      <p class="hello">Airsoft parts and useful prints, made to order in the UK.</p>
-    </header>
-
-    <section class="need" aria-labelledby="need-h">
-      <h1 id="need-h">What do you need?</h1>
-      <nav class="choices" aria-label="What do you need?">
-        <a class="primary" href="shop.html"><span class="t">Buy a ready-made part</span><span class="d">Tested kit, priced with UK postage. Order and pay in one go.</span><span class="go" aria-hidden="true">&#8594;</span></a>
-        <a href="request.html#ask-print"><span class="t">Print something I found</span><span class="d">Paste a MakerWorld, Cults3D or Printables link and I quote.</span><span class="go" aria-hidden="true">&#8594;</span></a>
-        <a href="request.html#request"><span class="t">Make or fix a part</span><span class="d">Send a photo and rough sizes. I design it and quote by email.</span><span class="go" aria-hidden="true">&#8594;</span></a>
-        <a href="request.html#estimate"><span class="t">Not sure? Rough price</span><span class="d">Drop in an STL or type the size for a ballpark.</span><span class="go" aria-hidden="true">&#8594;</span></a>
-      </nav>
-    </section>
-
-    <ol class="how3" aria-label="How it works">
-      <li><b>1</b>Tell me what you need</li>
-      <li><b>2</b>Get a price by email</li>
-      <li><b>3</b>Printed, tested, posted</li>
-    </ol>
-  </div>
-
-  <section class="proof" aria-labelledby="proof-h">
-    <div class="proof-head"><h2 id="proof-h">Recent work</h2><a href="jobs.html">All jobs &#8594;</a></div>
-    <div class="thumbs">
-      <a href="jobs.html"><img src="img/thumb-mcx-fitted.jpg" alt="Printed handguard fitted to an airsoft MCX" width="160" height="160"></a>
-      <a href="jobs.html"><img src="img/thumb-node.jpg" alt="Meshtastic node in a tan printed case" width="160" height="160"></a>
-      <a href="jobs.html"><img src="img/thumb-aap-rails.jpg" alt="Carbon-fibre rail sections" width="160" height="160"></a>
-      <a href="jobs.html"><img src="img/thumb-terrain.jpg" alt="Printed tabletop terrain" width="160" height="160"></a>
+      <h1 id="hero-h">Tested parts, printed to order</h1>
+      <p class="hero-lead">Airsoft kit, discontinued repair parts and useful prints, tested on real kit and posted across the UK. Buy ready-made straight away, or send a link, STL or photo for a quote.</p>
+      <div class="hero-acts">
+        <a class="btn" href="shop.html">Browse ready-made kit &#8594;</a>
+        <a class="btn-sec" href="request.html">Quote a custom part</a>
+      </div>
+      <p class="hero-meta">PETG &#183; Carbon-fibre PETG &#183; Resin &#183; UK postage included on shop kit</p>
+    </div>
+    <div class="hero-mosaic" aria-label="Recent prints on the workbench">
+      <a class="hm-card hm-big" href="shop.html">
+        <img src="img/m249-bench.jpg" alt="Printed M249 hand rail fitted on the workbench">
+        <span class="hm-tag">In the shop &#183; M249 hand rail</span>
+      </a>
+      <a class="hm-card" href="jobs.html#album-mcx-hand-rail">
+        <img src="img/work-mcx-fitted.jpg" alt="Printed handguard fitted to an airsoft MCX" style="object-position:32% 50%">
+        <span class="hm-tag">MCX handguard</span>
+      </a>
+      <a class="hm-card" href="request.html#comms">
+        <img src="img/node-card.jpg" alt="Meshtastic node in a tan printed case with antenna">
+        <span class="hm-tag">Team comms</span>
+      </a>
     </div>
   </section>
 
-  <!-- YOUR LINKS: paste each address between the quotes in href="".
-       Any link left empty shows as "Soon" and can't be clicked. -->
-  <nav class="links compact" aria-label="More">
-    <a class="link" href="tools.html"><span class="k">Price it</span><span class="t">All tools</span><span class="go" aria-hidden="true">&#8594;</span></a>
-    <a class="link" href="minis.html"><span class="k">Tabletop</span><span class="t">Resin miniatures</span><span class="go" aria-hidden="true">&#8594;</span></a>
-    <a class="link" href="request.html#comms"><span class="k">Comms</span><span class="t">Nodes and ATAK</span><span class="go" aria-hidden="true">&#8594;</span></a>
-  </nav>
-  <p class="elsewhere"><span class="k">Elsewhere</span><a class="link-x" href="https://www.youtube.com/@FieldPrinted" data-name="YouTube">YouTube &#8599;</a><a class="link-x" href="https://www.ebay.co.uk/usr/fieldprinted" data-name="eBay">eBay &#8599;</a><a class="link-x" href="https://makerworld.com/en/@bfjim" data-name="MakerWorld">MakerWorld &#8599;</a></p>
+  <section class="paths-sec" aria-labelledby="need-h">
+    <div>
+      <p class="label">Three ways to order</p>
+      <h2 id="need-h">How would you like to start?</h2>
+    </div>
+    <nav class="paths" aria-label="How would you like to start?">
+      <a class="path-card is-primary" href="shop.html">
+        <span class="path-num">01 &#183; Ready-made</span>
+        <h3>Buy tested kit</h3>
+        <p>Proven airsoft rails and parts in PETG or carbon-fibre PETG. UK postage included, order and pay in one go.</p>
+        <span class="path-go">Shop ready-made &#8594;</span>
+      </a>
+      <a class="path-card" href="request.html#ask-print">
+        <span class="path-num">02 &#183; Got a 3D file?</span>
+        <h3>Print a model you found</h3>
+        <p>Paste a MakerWorld, Cults3D or Printables link, or drop in an STL file for a rough ballpark first.</p>
+        <span class="path-go">Send a link or STL &#8594;</span>
+      </a>
+      <a class="path-card" href="request.html#request">
+        <span class="path-num">03 &#183; Need it made?</span>
+        <h3>Design or repair a part</h3>
+        <p>Broken household clip, custom mount or replica part. Send a photo next to a ruler and I quote by email.</p>
+        <span class="path-go">Start a custom request &#8594;</span>
+      </a>
+    </nav>
+  </section>
+
+  <ol class="how-band" aria-label="How it works">
+    <li><b>01</b><div><strong>Tell me what you need</strong><span>Order ready-made kit, paste a 3D model link, or send photos and rough sizes.</span></div></li>
+    <li><b>02</b><div><strong>Clear price before you pay</strong><span>Shop prices include UK postage. Custom jobs are quoted clearly by email first.</span></div></li>
+    <li><b>03</b><div><strong>Printed, tested, posted</strong><span>Printed in dried filament on the bench, checked for fit, and posted across the UK.</span></div></li>
+  </ol>
+
+  <section class="proof" aria-labelledby="proof-h">
+    <div class="proof-head">
+      <div><p class="label">Off the printer</p><h2 id="proof-h">Recent work</h2></div>
+      <a class="act" href="jobs.html">All 10 jobs &#8594;</a>
+    </div>
+    <div class="work-strip">
+      <a class="ws-card" href="jobs.html#album-mcx-hand-rail"><span class="ws-pic"><img src="img/work-mcx-fitted.jpg" alt="Printed handguard fitted to an airsoft MCX" style="object-position:32% 50%" loading="lazy"></span><span class="ws-t">MCX handguard rail</span></a>
+      <a class="ws-card" href="jobs.html#album-aap-conversion-kit"><span class="ws-pic"><img src="img/work-aap-rails.jpg" alt="Blue carbon-fibre rail sections" loading="lazy"></span><span class="ws-t">AAP carbon-fibre rails</span></a>
+      <a class="ws-card" href="jobs.html#album-meshtastic-node"><span class="ws-pic"><img src="img/work-node.jpg" alt="Meshtastic node in a tan printed case" loading="lazy"></span><span class="ws-t">UK 868 MHz Meshtastic node</span></a>
+      <a class="ws-card" href="jobs.html#album-wargaming-terrain"><span class="ws-pic"><img src="img/work-terrain.jpg" alt="Printed tabletop wargaming terrain" loading="lazy"></span><span class="ws-t">Tabletop wargaming terrain</span></a>
+    </div>
+  </section>
+
+  <section aria-label="More services">
+    <div class="extras-band">
+      <a class="extra-card" href="minis.html">
+        <span class="label">Tabletop &#183; Resin</span>
+        <h3>Resin miniatures</h3>
+        <p>Fine-detail 28 mm and 32 mm figures, squads, bits and bases printed from your sculpts or permitted designer files.</p>
+        <span class="path-go">See resin printing &#8594;</span>
+      </a>
+      <a class="extra-card" href="request.html#comms">
+        <span class="label">Airsoft teams &#183; Comms</span>
+        <h3>Meshtastic nodes, ATAK &amp; watches</h3>
+        <p>Pre-flashed UK 868 MHz nodes in printed cases, ATAK team config packs, and approved Wear OS marshal watches.</p>
+        <span class="path-go">Explore team comms &#8594;</span>
+      </a>
+    </div>
+  </section>
 """
 
 CHECKOUT = """
@@ -1172,15 +1464,17 @@ SHOP = """
 
 __MTM_SECTION__
   <section id="reorder" aria-labelledby="reorder-h">
-    <p class="label">Had one before?</p>
-    <h2 id="reorder-h">Reorder by part code</h2>
-    <p class="hint" style="margin-top:12px;max-width:56ch">Every part has a code on its bag label and order email, like FP-AIR-0001-R1: the type, a design number and the revision. Type it in to get the same again.</p>
-    <form class="code-form" id="code-form" role="search" novalidate>
-      <label class="vh" for="code-in">Part code</label>
-      <input type="text" id="code-in" placeholder="FP-AIR-0001-R1" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
-      <button class="btn" type="submit">Find it</button>
-    </form>
-    <div id="code-out" aria-live="polite" hidden></div>
+    <div class="reorder-box">
+      <p class="label">Had one before?</p>
+      <h2 id="reorder-h">Reorder by part code</h2>
+      <p class="hint" style="margin-top:10px;max-width:56ch">Every part has a code on its bag label and order email, like FP-AIR-0001-R1: the type, a design number and the revision. Type it in to get the same again.</p>
+      <form class="code-form" id="code-form" role="search" novalidate>
+        <label class="vh" for="code-in">Part code</label>
+        <input type="text" id="code-in" placeholder="FP-AIR-0001-R1" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
+        <button class="btn" type="submit">Find it</button>
+      </form>
+      <div id="code-out" aria-live="polite" hidden></div>
+    </div>
   </section>
 
   <section id="specs" aria-labelledby="expect-h">
@@ -1266,255 +1560,266 @@ def fitslice_html():
 REQUEST = """
   <header class="head">
     <p class="label">Made to order</p>
-    <h1>Custom parts</h1>
-    <p class="intro">Repair parts, airsoft kit, tabletop accessories and team comms, made around what you need. I reply by email with a price.</p>
+    <h1>Custom &amp; Quote</h1>
+    <p class="intro">Pick what you're bringing below — I'll show just the bits you need, and reply by email with a confirmed price before you pay.</p>
   </header>
-  <nav class="quick" aria-label="Start here">
-    <a class="primary" href="#request"><span class="k">Photos and sizes</span><span class="t">Send a request</span></a>
-    <a href="#estimate"><span class="k">Ballpark first</span><span class="t">Rough price</span></a>
-    <a href="#ask-print"><span class="k">Found a model?</span><span class="t">Print a link</span></a>
-    <a href="#comms"><span class="k">For teams</span><span class="t">Nodes and ATAK</span></a>
-  </nav>
 
-  <section id="estimate" aria-labelledby="est-h">
-    <p class="label">Before you ask</p>
-    <h2 id="est-h">Rough price</h2>
-    <p class="hint" style="margin-top:8px;max-width:56ch">Drop in an STL or type the size. Nothing is sent until you send the request, and I confirm the real price before you pay.</p>
-    <div class="ticket">
-      <div class="ticket-head"><span>Estimate</span><span>Not a final price</span></div>
-      <div class="est-body">
-        <div class="est-inputs">
-        <fieldset class="field">
-          <legend class="legend">What have you got?</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="est-mode" value="stl" checked><span>An STL file</span></label>
-            <label class="chip"><input type="radio" name="est-mode" value="size"><span>Just the size</span></label>
-          </div>
-        </fieldset>
-        <div id="est-stl" class="field">
-          <input type="file" id="est-file" class="vh" accept=".stl,model/stl,application/sla,application/vnd.ms-pki.stl">
-          <label class="drop" id="est-drop" for="est-file"><b id="est-drop-t">Drop an STL here</b><span>or tap to choose one. Binary or ASCII, up to 80 MB.</span></label>
-          <p class="status" id="est-file-status" role="status" aria-live="polite"></p>
-          <fieldset class="field" id="est-units-wrap" hidden>
-            <legend class="legend">Units in the file</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="est-units" value="mm" checked><span>Millimetres</span></label>
-              <label class="chip"><input type="radio" name="est-units" value="in"><span>Inches</span></label>
-            </div>
-            <p class="hint" id="est-units-hint" hidden>It's tiny in millimetres. If it was drawn in inches, switch to inches.</p>
-          </fieldset>
-        </div>
-        <div id="est-size" class="field" hidden>
-          <div class="row3e">
-            <div class="field"><label for="est-l">Length, mm</label><input type="number" id="est-l" value="80" min="1" max="2000" step="any" inputmode="decimal"></div>
-            <div class="field"><label for="est-w">Width, mm</label><input type="number" id="est-w" value="50" min="1" max="2000" step="any" inputmode="decimal"></div>
-            <div class="field"><label for="est-z">Height, mm</label><input type="number" id="est-z" value="30" min="1" max="2000" step="any" inputmode="decimal"></div>
-          </div>
-          <div class="field">
-            <label for="est-solid">How solid is it? <b id="est-solid-v">40%</b> of the box it fits in</label>
-            <input type="range" id="est-solid" min="5" max="100" step="5" value="40">
-            <p class="hint">A solid block is 100%. A bracket or an open box is often 15 to 40%.</p>
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field"><label for="est-mat">Material</label><select id="est-mat"></select><p class="hint" id="est-mat-note"></p></div>
-          <div class="field"><label for="est-str">Strength</label><select id="est-str"></select><p class="hint" id="est-str-note"></p></div>
-        </div>
-        <div class="row2">
-          <div class="field"><label for="est-design">Design work</label><select id="est-design"></select></div>
-          <div class="field"><label for="est-qty">How many?</label><input type="number" id="est-qty" min="1" max="500" value="1" inputmode="numeric"></div>
-        </div>
-        </div>
-        <div class="est-out" aria-live="polite">
-          <p class="hint" id="est-empty">Add a file or a size to see a price.</p>
-          <div id="est-result" hidden>
-            <p class="est-fit" id="est-fit"></p>
-            <dl class="est-lines" id="est-lines"></dl>
-            <div class="est-total"><span>About, with UK postage</span><b id="est-total"></b></div>
-            <p class="hint" id="est-time"></p>
-            <p class="hint" id="est-min" hidden></p>
-            <button type="button" class="act buy" id="est-use">Add this to my request</button>
-          </div>
-        </div>
-      </div>
+  <div id="flow-root" class="flow-root" data-flow="custom">
+    <div class="flow-tabs" role="group" aria-label="Step 1: What are you bringing?">
+      <button type="button" class="flow-btn" data-flow-btn="print" aria-pressed="false">
+        <span class="fb-k">01 &#183; Print a file</span>
+        <span class="fb-t">Print a model I found</span>
+        <span class="fb-d">Paste a MakerWorld, Cults3D or Printables link, or check an STL file.</span>
+      </button>
+      <button type="button" class="flow-btn" data-flow-btn="custom" aria-pressed="true">
+        <span class="fb-k">02 &#183; Custom or repair</span>
+        <span class="fb-t">Design or fix a part</span>
+        <span class="fb-d">Broken clip, custom airsoft mount or tabletop part from photos &amp; sizes.</span>
+      </button>
+      <button type="button" class="flow-btn" data-flow-btn="comms" aria-pressed="false">
+        <span class="fb-k">03 &#183; Teams &amp; mapping</span>
+        <span class="fb-t">Nodes, ATAK &amp; watches</span>
+        <span class="fb-d">UK 868 MHz Meshtastic nodes, ATAK config packs and marshal watches.</span>
+      </button>
     </div>
-  </section>
 
-  <div class="req-split">
-  <section id="request" aria-labelledby="req-h">
-    <p class="label">Tell me what you need</p>
-    <h2 id="req-h">Request form</h2>
-    <div class="ticket">
-      <div class="ticket-head"><span>Job ticket</span><span>Reply by email</span></div>
-      <p class="preview" id="preview-note" hidden>Preview: the form sends requests once the site is live on Netlify</p>
-      <form id="req" name="part-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
-        <input type="hidden" name="form-name" value="part-request">
-        <p class="hp"><label>Leave this empty <input name="bot-field" id="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <!-- Filled in by the shop checkout only. They're here so Netlify keeps them with each order. -->
-        <input type="hidden" name="order_item"><input type="hidden" name="order_option"><input type="hidden" name="order_colour"><input type="hidden" name="order_total">
-        <!-- Filled in by the page: the rough-price estimate, the part code on reorders and made-to-measure
-             orders, and which campaign link brought them (utm.js). Netlify only keeps fields listed here. -->
-        <input type="hidden" name="quote_estimate" id="quote_estimate"><input type="hidden" name="part_code"><input type="hidden" name="utm_first"><input type="hidden" name="utm_last"><input type="hidden" name="fit_report">
+    <!-- SERVICES: shown upfront when Comms & mapping mode is active -->
+    <section id="comms" aria-labelledby="comms-h" hidden>
+      <p class="label">For airsoft teams</p>
+      <h2 id="comms-h">Comms and mapping</h2>
+      <div class="approved">
+        <article class="item">
+          <div class="gal"><img class="cardpic" src="img/node-card.jpg" alt="Meshtastic node in a tan printed case with its antenna fitted" loading="lazy"></div>
+          <span class="pass">NEW</span>
+          <h3>Meshtastic nodes</h3>
+          <p class="spec">Built, flashed and set up for the UK 868 MHz band</p>
+          <p class="body">Text and position sharing for your team with no phone signal needed. Each node comes in a printed case, ready to pair with your phone.</p>
+          <p class="credit">Quoted by email</p>
+          <div class="acts"><a class="act buy" href="#ask-meshtastic">Enquire about nodes</a></div>
+        </article>
+        <article class="item">
+          <span class="pass">NEW</span>
+          <h3>ATAK team setup</h3>
+          <p class="spec">Setup help and a team config pack</p>
+          <p class="body">I get your team onto ATAK so everyone sees each other on one map: app setup, a config pack for your players and a walkthrough.</p>
+          <p class="credit">Quoted by email</p>
+          <div class="acts"><a class="act buy" href="#ask-atak">Enquire about ATAK</a><a class="act" href="atak-watches.html">Watch library</a></div>
+        </article>
+        <article class="item">
+          <span class="pass">NEW</span>
+          <h3>ATAK marshal watches</h3>
+          <p class="spec">Approved Wear OS 5+ watches &#183; setup and updates</p>
+          <p class="body">Glove-friendly radial dial, SOS, canned radio comms and an always-on watch face paired to your Android phone running ATAK.</p>
+          <p class="credit">Used watch + &#163;20 setup and updates</p>
+          <div class="acts"><a class="act buy" href="atak-watches.html">Browse watches</a><a class="act" href="#ask-watch">Enquire</a></div>
+        </article>
+      </div>
+    </section>
 
-        <fieldset class="field">
-          <legend class="legend">What's it for?</legend>
-          <div class="chips">
-          <label class="chip"><input type="radio" name="category" id="cat-repair" value="Repair part" required data-name="what it's for"><span>Repair part</span></label>
-          <label class="chip"><input type="radio" name="category" id="cat-airsoft" value="Airsoft"><span>Airsoft</span></label>
-          <label class="chip"><input type="radio" name="category" id="cat-tabletop" value="Tabletop"><span>Tabletop</span></label>
-          <label class="chip"><input type="radio" name="category" id="cat-comms" value="Comms and mapping"><span>Comms and mapping</span></label>
-          <label class="chip"><input type="radio" name="category" id="cat-print" value="Print a file"><span>Print a file I found</span></label>
-          <label class="chip"><input type="radio" name="category" id="cat-other" value="Something else"><span>Something else</span></label>
+    <section id="estimate" aria-labelledby="est-h">
+      <details class="est-drawer" id="est-drawer">
+        <summary>
+          <div class="est-sum-copy">
+            <span class="label">Optional ballpark calculator</span>
+            <b id="est-h">Want a rough price first?</b>
+            <span>Drop in an STL file or type rough dimensions to see a ballpark with UK postage.</span>
           </div>
-        </fieldset>
-        <p class="note" id="airsoft-note" hidden>Airsoft accessories and parts only. I don't print complete replicas, or anything that fits a real firearm.</p>
-        <div class="field" id="age-wrap" hidden>
-          <label class="check" for="age_check"><input type="checkbox" id="age_check" name="age_check" value="Confirmed 18 or over" data-name="a tick to confirm you're 18 or over"><span>I'm 18 or over. Airsoft parts are only sold to adults.</span></label>
-        </div>
-
-        <div class="field" id="link-wrap" hidden>
-          <label for="file_link">Link to the model</label>
-          <input type="url" id="file_link" name="file_link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://makerworld.com/en/models/..." pattern="https?://.+[.].+" data-name="the link to the model">
-          <p class="hint" id="link-site">MakerWorld, Cults3D, Printables or Thingiverse links all work.</p>
-          <label class="check" for="licence_ok"><input type="checkbox" id="licence_ok" name="licence_ok" value="Customer says the licence allows printing for them, or it's their own design" data-name="a tick to confirm the licence"><span>I've checked the licence lets someone else print it for me, or it's my own design.</span></label>
-          <p class="note">I check every licence before quoting. Files marked non-commercial (NC) or "personal use only" I can't print for you unless the designer says yes. No copies of official miniatures, and nothing that fits a real firearm.</p>
-        </div>
-
-        <div class="note attached" id="est-attached" hidden>
-          <span id="est-attached-text"></span>
-          <button type="button" class="act" id="est-remove">Remove the estimate</button>
-        </div>
-        <input type="file" name="model_file" id="model_file" hidden>
-
-        <div class="field">
-          <label for="details">What do you need?</label>
-          <textarea id="details" name="details" required data-name="what you need" placeholder="The catch on my cupboard door snapped and the maker says it's discontinued. There's a number on the back: ..."></textarea>
-        </div>
-
-        <div class="field">
-          <span class="legend" id="photos-label">Photos <span class="opt">(optional, up to 3)</span></span>
-          <p class="hint">Shoot the part next to a ruler, from the front and the side</p>
-          <div class="photos" id="photos" aria-labelledby="photos-label">
-            <button type="button" class="add" id="add-photo">+ Add photo</button>
-            <span class="hint" id="photo-count" aria-live="polite"></span>
+          <span class="est-pill">Calculator &#9662;</span>
+        </summary>
+        <div class="ticket">
+          <div class="ticket-head"><span>Estimate</span><span>Not a final price</span></div>
+          <div class="est-body">
+            <div class="est-inputs">
+            <fieldset class="field">
+              <legend class="legend">What have you got?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="est-mode" value="stl" checked><span>An STL file</span></label>
+                <label class="chip"><input type="radio" name="est-mode" value="size"><span>Just the size</span></label>
+              </div>
+            </fieldset>
+            <div id="est-stl" class="field">
+              <input type="file" id="est-file" class="vh" accept=".stl,model/stl,application/sla,application/vnd.ms-pki.stl">
+              <label class="drop" id="est-drop" for="est-file"><b id="est-drop-t">Drop an STL here</b><span>or tap to choose one. Binary or ASCII, up to 80 MB.</span></label>
+              <p class="status" id="est-file-status" role="status" aria-live="polite"></p>
+              <fieldset class="field" id="est-units-wrap" hidden>
+                <legend class="legend">Units in the file</legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="est-units" value="mm" checked><span>Millimetres</span></label>
+                  <label class="chip"><input type="radio" name="est-units" value="in"><span>Inches</span></label>
+                </div>
+                <p class="hint" id="est-units-hint" hidden>It's tiny in millimetres. If it was drawn in inches, switch to inches.</p>
+              </fieldset>
+            </div>
+            <div id="est-size" class="field" hidden>
+              <div class="row3e">
+                <div class="field"><label for="est-l">Length, mm</label><input type="number" id="est-l" value="80" min="1" max="2000" step="any" inputmode="decimal"></div>
+                <div class="field"><label for="est-w">Width, mm</label><input type="number" id="est-w" value="50" min="1" max="2000" step="any" inputmode="decimal"></div>
+                <div class="field"><label for="est-z">Height, mm</label><input type="number" id="est-z" value="30" min="1" max="2000" step="any" inputmode="decimal"></div>
+              </div>
+              <div class="field">
+                <label for="est-solid">How solid is it? <b id="est-solid-v">40%</b> of the box it fits in</label>
+                <input type="range" id="est-solid" min="5" max="100" step="5" value="40">
+                <p class="hint">A solid block is 100%. A bracket or an open box is often 15 to 40%.</p>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="est-mat">Material</label><select id="est-mat"></select><p class="hint" id="est-mat-note"></p></div>
+              <div class="field"><label for="est-str">Strength</label><select id="est-str"></select><p class="hint" id="est-str-note"></p></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="est-design">Design work</label><select id="est-design"></select></div>
+              <div class="field"><label for="est-qty">How many?</label><input type="number" id="est-qty" min="1" max="500" value="1" inputmode="numeric"></div>
+            </div>
+            </div>
+            <div class="est-out" aria-live="polite">
+              <p class="hint" id="est-empty">Add a file or a size to see a price.</p>
+              <div id="est-result" hidden>
+                <p class="est-fit" id="est-fit"></p>
+                <dl class="est-lines" id="est-lines"></dl>
+                <div class="est-total"><span>About, with UK postage</span><b id="est-total"></b></div>
+                <p class="hint" id="est-time"></p>
+                <p class="hint" id="est-min" hidden></p>
+                <button type="button" class="act buy" id="est-use">Add this to my request</button>
+              </div>
+            </div>
           </div>
-          <input type="file" id="photo-picker" accept="image/*" multiple hidden>
-          <input type="file" name="photo1" id="photo1" hidden>
-          <input type="file" name="photo2" id="photo2" hidden>
-          <input type="file" name="photo3" id="photo3" hidden>
         </div>
+      </details>
+    </section>
 
-        <details class="extra">
-          <summary>Add make, measurements or quantity <span class="opt">(optional)</span></summary>
-          <div class="row3">
-            <div class="field">
-              <label for="model">Make, model, year</label>
-              <input type="text" id="model" name="model" placeholder="Replica or item model" enterkeyhint="next">
+    <div class="req-split">
+    <section id="request" aria-labelledby="req-h">
+      <p class="label">Step 2 &#183; Job ticket</p>
+      <h2 id="req-h">Tell me what you need</h2>
+      <div class="ticket">
+        <div class="ticket-head"><span>Job ticket</span><span>Reply by email</span></div>
+        <p class="preview" id="preview-note" hidden>Preview: the form sends requests once the site is live on Netlify</p>
+        <form id="req" name="part-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="form-name" value="part-request">
+          <p class="hp"><label>Leave this empty <input name="bot-field" id="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <!-- Filled in by the shop checkout only. They're here so Netlify keeps them with each order. -->
+          <input type="hidden" name="order_item"><input type="hidden" name="order_option"><input type="hidden" name="order_colour"><input type="hidden" name="order_total">
+          <!-- Filled in by the page: the rough-price estimate, the part code on reorders and made-to-measure
+               orders, and which campaign link brought them (utm.js). Netlify only keeps fields listed here. -->
+          <input type="hidden" name="quote_estimate" id="quote_estimate"><input type="hidden" name="part_code"><input type="hidden" name="utm_first"><input type="hidden" name="utm_last"><input type="hidden" name="fit_report">
+
+          <fieldset class="field" id="cat-field">
+            <legend class="legend">What's it for?</legend>
+            <div class="chips">
+            <label class="chip"><input type="radio" name="category" id="cat-repair" value="Repair part" required data-name="what it's for"><span>Repair part</span></label>
+            <label class="chip"><input type="radio" name="category" id="cat-airsoft" value="Airsoft"><span>Airsoft</span></label>
+            <label class="chip"><input type="radio" name="category" id="cat-tabletop" value="Tabletop"><span>Tabletop</span></label>
+            <label class="chip"><input type="radio" name="category" id="cat-comms" value="Comms and mapping"><span>Comms and mapping</span></label>
+            <label class="chip"><input type="radio" name="category" id="cat-print" value="Print a file"><span>Print a file I found</span></label>
+            <label class="chip"><input type="radio" name="category" id="cat-other" value="Something else"><span>Something else</span></label>
             </div>
-            <div class="field">
-              <label for="measurements">Measurements in mm</label>
-              <input type="text" id="measurements" name="measurements" placeholder="Length 42, width 18, hole 6" enterkeyhint="next">
-            </div>
-            <div class="field">
-              <label for="quantity">How many?</label>
-              <input type="number" id="quantity" name="quantity" min="1" max="50" value="1" inputmode="numeric" data-name="how many">
-            </div>
+          </fieldset>
+          <p class="note" id="airsoft-note" hidden>Airsoft accessories and parts only. I don't print complete replicas, or anything that fits a real firearm.</p>
+          <div class="field" id="age-wrap" hidden>
+            <label class="check" for="age_check"><input type="checkbox" id="age_check" name="age_check" value="Confirmed 18 or over" data-name="a tick to confirm you're 18 or over"><span>I'm 18 or over. Airsoft parts are only sold to adults.</span></label>
           </div>
-        </details>
+
+          <div class="field" id="link-wrap" hidden>
+            <label for="file_link">Link to the model</label>
+            <input type="url" id="file_link" name="file_link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://makerworld.com/en/models/..." pattern="https?://.+[.].+" data-name="the link to the model">
+            <p class="hint" id="link-site">MakerWorld, Cults3D, Printables or Thingiverse links all work.</p>
+            <label class="check" for="licence_ok"><input type="checkbox" id="licence_ok" name="licence_ok" value="Customer says the licence allows printing for them, or it's their own design" data-name="a tick to confirm the licence"><span>I've checked the licence lets someone else print it for me, or it's my own design.</span></label>
+            <p class="note">I check every licence before quoting. Files marked non-commercial (NC) or "personal use only" I can't print for you unless the designer says yes. No copies of official miniatures, and nothing that fits a real firearm.</p>
+          </div>
+
+          <div class="note attached" id="est-attached" hidden>
+            <span id="est-attached-text"></span>
+            <button type="button" class="act" id="est-remove">Remove the estimate</button>
+          </div>
+          <input type="file" name="model_file" id="model_file" hidden>
+
+          <div class="field">
+            <label for="details">What do you need?</label>
+            <textarea id="details" name="details" required data-name="what you need" placeholder="The catch on my cupboard door snapped and the maker says it's discontinued. There's a number on the back: ..."></textarea>
+          </div>
+
+          <div class="field">
+            <span class="legend" id="photos-label">Photos <span class="opt">(optional, up to 3)</span></span>
+            <p class="hint">Shoot the part next to a ruler, from the front and the side</p>
+            <div class="photos" id="photos" aria-labelledby="photos-label">
+              <button type="button" class="add" id="add-photo">+ Add photo</button>
+              <span class="hint" id="photo-count" aria-live="polite"></span>
+            </div>
+            <input type="file" id="photo-picker" accept="image/*" multiple hidden>
+            <input type="file" name="photo1" id="photo1" hidden>
+            <input type="file" name="photo2" id="photo2" hidden>
+            <input type="file" name="photo3" id="photo3" hidden>
+          </div>
+
+          <details class="extra">
+            <summary>Add make, measurements or quantity <span class="opt">(optional)</span></summary>
+            <div class="row3">
+              <div class="field">
+                <label for="model">Make, model, year</label>
+                <input type="text" id="model" name="model" placeholder="Replica or item model" enterkeyhint="next">
+              </div>
+              <div class="field">
+                <label for="measurements">Measurements in mm</label>
+                <input type="text" id="measurements" name="measurements" placeholder="Length 42, width 18, hole 6" enterkeyhint="next">
+              </div>
+              <div class="field">
+                <label for="quantity">How many?</label>
+                <input type="number" id="quantity" name="quantity" min="1" max="50" value="1" inputmode="numeric" data-name="how many">
+              </div>
+            </div>
+          </details>
 
 __FITSLICE__
-        <div class="row2">
-          <div class="field">
-            <label for="name">Your name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required data-name="your name" enterkeyhint="next">
+          <div class="row2">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required data-name="your name" enterkeyhint="next">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required pattern="[^@]+@[^@]+[.][^@]+" data-name="your email" enterkeyhint="send">
+            </div>
           </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required pattern="[^@]+@[^@]+[.][^@]+" data-name="your email" enterkeyhint="send">
-          </div>
-        </div>
 
-        <div class="submit">
-          <button class="btn" type="submit" id="send">Send request</button>
-          <p class="status" id="status" role="status" aria-live="polite"></p>
-          <p class="privacy">I'll only use your details to reply to this request</p>
+          <div class="submit">
+            <button class="btn" type="submit" id="send">Send request</button>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <p class="privacy">I'll only use your details to reply to this request</p>
+          </div>
+        </form>
+        <div class="done" id="done" hidden tabindex="-1">
+          <h3>Request sent</h3>
+          <p>Thanks. I'll reply by email with a price, or questions if I need more detail.</p>
+          <p><button type="button" class="act" id="again">Send another request</button></p>
         </div>
-      </form>
-      <div class="done" id="done" hidden tabindex="-1">
-        <h3>Request sent</h3>
-        <p>Thanks. I'll reply by email with a price, or questions if I need more detail.</p>
-        <p><button type="button" class="act" id="again">Send another request</button></p>
       </div>
-    </div>
-  </section>
-  <div class="req-aside">
-  <section id="print-link" aria-labelledby="pl-h">
-    <p class="label">Found a model online?</p>
-    <h2 id="pl-h">Print a link</h2>
-    <ol class="steps">
-      <li><span><b>Paste the link</b> from MakerWorld, Cults3D, Printables or Thingiverse, and say how many and what colour.</span></li>
-      <li><span><b>I check the licence</b> allows printing for other people, then quote by email. Downloaded the STL? Drop it into the <a href="#estimate">rough price</a> for a ballpark.</span></li>
-      <li><span><b>You pay by PayPal,</b> I print it, check it and post it.</span></li>
-    </ol>
-    <div class="acts" style="margin-top:16px"><a class="act buy" href="#ask-print">Request a print</a></div>
-  </section>
+    </section>
 
-  <section aria-labelledby="how-h">
-    <p class="label">How a request works</p>
-    <h2 id="how-h">Photo in, part out</h2>
-    <ol class="steps">
-      <li><span><b>Send a photo and rough measurements</b> using the <a href="#request">request form</a>. A ruler in the shot helps.</span></li>
-      <li><span><b>I reply by email</b> with a price, or questions if I need more detail.</span></li>
-      <li><span><b>You pay by <a href="https://paypal.me/JoshJamesff">PayPal</a></b> once you're happy with the price, choosing Goods and services. <a href="shop.html">Kit for sale</a> is paid when you order.</span></li>
-      <li><span><b>I design, print and test it,</b> then post it to you.</span></li>
-    </ol>
-  </section>
+    <div class="req-aside">
+      <section aria-labelledby="how-h">
+        <p class="label">How it works</p>
+        <h2 id="how-h">Photo in, part out</h2>
+        <ol class="steps">
+          <li><span><b>Send details</b> — a model link, an STL, or photos next to a ruler.</span></li>
+          <li><span><b>I reply by email</b> with a firm price, or quick questions if needed.</span></li>
+          <li><span><b>You pay by <a href="https://paypal.me/JoshJamesff">PayPal</a></b> once happy with the price (Goods and services).</span></li>
+          <li><span><b>Printed, tested &amp; posted</b> across the UK.</span></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="make-h">
+        <p class="label">What I print</p>
+        <h2 id="make-h">Kit that earns its spool</h2>
+        <ul class="aside-list">
+          <li>__ICON_FIX__<div><strong>Repair parts</strong>Discontinued clips, brackets and knobs remade from your broken one.</div></li>
+          <li>__ICON_KIT__<div><strong>Airsoft kit</strong>Rails, handguards, pouches and mounts tested at real games. Airsoft only.</div></li>
+          <li>__ICON_DIE__<div><strong>Tabletop</strong>Dice boxes, measuring tools, terrain and resin miniatures.</div></li>
+        </ul>
+        <p class="hint" style="margin-top:12px">Need a critical fit checked first? <a href="fit-slice.html">How Fit-slice works &#8594;</a></p>
+      </section>
+    </div>
+    </div>
   </div>
-  </div>
-
-  <section aria-labelledby="make-h">
-    <p class="label">Printed parts</p>
-    <h2 id="make-h">Kit that earns its spool</h2>
-    <div class="lines">
-      <article class="line wide">__ICON_FIX__<h3>Repair parts</h3><p>Discontinued parts nobody sells any more, remade from your broken one</p></article>
-      <article class="line">__ICON_KIT__<h3>Airsoft kit</h3><p>Pouches, radio and phone mounts, rails and handguards, tested at real games</p></article>
-      <article class="line">__ICON_DIE__<h3>Tabletop</h3><p>Dice boxes, measuring tools and carry cases for wargamers</p></article>
-    </div>
-    <p class="rule"><b>Airsoft:</b> accessories and parts for airsoft replicas only. No complete replicas, and nothing that fits a real firearm.</p>
-  </section>
-
-  <!-- SERVICES: each "Get in touch" button fills in the request form -->
-  <section id="comms" aria-labelledby="comms-h">
-    <p class="label">For airsoft teams</p>
-    <h2 id="comms-h">Comms and mapping</h2>
-    <div class="approved">
-      <article class="item">
-        <div class="gal"><img class="cardpic" src="img/node-card.jpg" alt="Meshtastic node in a tan printed case with its antenna fitted" loading="lazy"></div>
-        <span class="pass">NEW</span>
-        <h3>Meshtastic nodes</h3>
-        <p class="spec">Built, flashed and set up for the UK 868 MHz band</p>
-        <p class="body">Text and position sharing for your team with no phone signal needed. Each node comes in a printed case, ready to pair with your phone.</p>
-        <p class="credit">Quoted by email</p>
-        <div class="acts"><a class="act buy" href="#ask-meshtastic">Get in touch</a></div>
-      </article>
-      <article class="item">
-        <span class="pass">NEW</span>
-        <h3>ATAK team setup</h3>
-        <p class="spec">Setup help and a team config pack</p>
-        <p class="body">I get your team onto ATAK so everyone sees each other on one map: app setup, a config pack for your players and a walkthrough.</p>
-        <p class="credit">Quoted by email</p>
-        <div class="acts"><a class="act buy" href="#ask-atak">Get in touch</a><a class="act" href="atak-watches.html">Watch library</a></div>
-      </article>
-      <article class="item">
-        <span class="pass">NEW</span>
-        <h3>ATAK marshal watches</h3>
-        <p class="spec">Approved Wear OS 5+ watches · setup and updates</p>
-        <p class="body">Glove-friendly radial dial, SOS, canned radio comms and an always-on watch face paired to your Android phone running ATAK.</p>
-        <p class="credit">Used watch + £20 setup and updates</p>
-        <div class="acts"><a class="act buy" href="atak-watches.html">Browse watches</a><a class="act" href="#ask-watch">Get in touch</a></div>
-      </article>
-    </div>
-  </section>
 
 """ + DATA + PRICES_TAG + """
   <script type="application/json" id="jobs-index">__JOBS_INDEX__</script>
@@ -1749,17 +2054,19 @@ def measure_order(what):
 
 def measure_head(current, label, title, intro):
     links = [("tools.html", "All tools"), ("drawer-baseplates.html", "Drawer baseplates"), ("rack-faceplates.html", "Rack faceplates"), ("fit-slice.html", "Fit-slice")]
+    nav_label = "Made to measure"
     if not SHOW_MADE_TO_MEASURE:
         links = [("tools.html", "&#8592; All tools")]
+        nav_label = "Back to tools"
     sub = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == current else "", t) for h, t in links)
     return """
   <header class="head">
     <p class="label">%s</p>
     <h1>%s</h1>
     <p class="intro">%s</p>
-    <nav class="subnav" aria-label="Made to measure">%s</nav>
+    <nav class="subnav" aria-label="%s">%s</nav>
   </header>
-""" % (label, title, intro, sub)
+""" % (label, title, intro, nav_label, sub)
 
 
 DRAWER_PAGE = measure_head("drawer-baseplates.html", "Made to measure", "Drawer baseplates",
@@ -1908,7 +2215,7 @@ def fitslice_page():
   <section aria-labelledby="fs-how">
     <p class="label">Five steps</p>
     <h2 id="fs-how">How it works</h2>
-    <ol class="steps">
+    <ol class="steps steps-5">
       <li><span><b>Quote.</b> We agree the design and the price of the full part.</span></li>
       <li><span><b>Slice posted.</b> Just the critical section: the hole, the clip, the slot.</span></li>
       <li><span><b>You try it</b> and tell me below: too tight, just right or too loose.</span></li>
@@ -2397,14 +2704,15 @@ def fill(s):
 
 FONTS_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
               '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&display=swap">')
+              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">')
 
 style = fill(STYLE)
+footer_html = FOOTER.replace("__MARK_FOOT__", MARK.replace('<svg ', '<svg class="top-mark" ', 1))
 sizes = []
 for fname, title, desc, content in PAGES:
     staff = fname == "staff.html"
     wrap_cls = "wrap wrap-wide" if staff else ("wrap is-home" if fname == "index.html" else "wrap")
-    body = '<main class="%s">\n' % wrap_cls + nav(fname) + fill(content) + FOOTER + "</main>\n"
+    body = '<main class="%s">\n' % wrap_cls + nav(fname) + fill(content) + footer_html + "</main>\n"
     robots = '<meta name="robots" content="noindex,nofollow">\n' if staff else ""
     page = ("<!doctype html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n"
