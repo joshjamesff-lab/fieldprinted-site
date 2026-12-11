@@ -117,6 +117,24 @@
     return g;
   }
 
+  function specPlate(it) {
+    var p = el('div', 'spec-plate');
+    var top = el('div', 'sp-top');
+    top.appendChild(el('span', 'sp-code', it.code || 'FIELD PRINTED'));
+    top.appendChild(el('span', 'sp-tag', 'Spec sheet'));
+    p.appendChild(top);
+    var m = /\b\d+(?:\.\d+)?\s*mm\b/i.exec(it.spec || '');
+    var mid = el('div', 'sp-mid');
+    mid.appendChild(el('strong', null, m ? m[0].toUpperCase() : (it.category || 'PETG')));
+    mid.appendChild(el('span', null, it.spec || it.fits || 'Printed to order'));
+    p.appendChild(mid);
+    var bot = el('div', 'sp-bot');
+    bot.appendChild(el('span', null, it.fits || 'Tested fit'));
+    bot.appendChild(el('span', null, 'Photos soon'));
+    p.appendChild(bot);
+    return p;
+  }
+
   /* ------------------------------------------------ shop page: cards */
   var list = byId('approved-list');
   var openCheckout = null;
@@ -125,6 +143,7 @@
     items.forEach(function (it, idx) {
       var card = el('article', 'item');
       if (it.photos && it.photos.length) card.appendChild(gallery(it));
+      else card.appendChild(specPlate(it));
       card.appendChild(el('span', 'pass', it.badge || 'PASSED'));
       var top = el('div', 'top-row'); top.appendChild(el('h3', null, it.name || 'Untitled'));
       var priceEl = el('p', 'price', (it.options && it.options[0] && it.options[0].price) || it.price || '');
@@ -458,7 +477,49 @@
     var v = link.value, hit = SITES.filter(function (x) { return x[0].test(v); })[0];
     linkSite.textContent = hit ? hit[1] + ' link. Check the licence on that page before you send.' : 'MakerWorld, Cults3D, Printables or Thingiverse links all work.';
   });
-  form.querySelectorAll('input[name=category]').forEach(function (r) { r.addEventListener('change', function () { airsoftUi(); printUi(); }); });
+
+  // Guided 3-path mode switcher (print / custom / comms)
+  var flowRoot = byId('flow-root'), estDrawer = byId('est-drawer');
+  var flowBtns = flowRoot ? flowRoot.querySelectorAll('[data-flow-btn]') : [];
+  var curFlow = 'custom';
+  function setFlow(mode, opts) {
+    if (!flowRoot) return;
+    opts = opts || {};
+    curFlow = mode;
+    flowRoot.setAttribute('data-flow', mode);
+    flowBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-flow-btn') === mode ? 'true' : 'false'); });
+    var commsSec = byId('comms'), estSec = byId('estimate'), catField = byId('cat-field'), fitField = byId('fit-slice');
+    if (commsSec) commsSec.hidden = mode !== 'comms';
+    if (estSec) estSec.hidden = mode === 'comms';
+    if (catField) catField.hidden = mode === 'print' || mode === 'comms';
+    if (fitField) fitField.hidden = mode === 'comms';
+    if (mode === 'print' && !byId('cat-print').checked && !opts.keepCat) pick('cat-print');
+    else if (mode === 'comms' && !byId('cat-comms').checked && !opts.keepCat) pick('cat-comms');
+    else if (mode === 'custom' && (byId('cat-print').checked || byId('cat-comms').checked) && !opts.keepCat) pick('cat-repair');
+    if (opts.openEst && estDrawer) estDrawer.open = true;
+    var estModeIn = document.querySelector('input[name=est-mode][value="' + (mode === 'print' ? 'stl' : 'size') + '"]');
+    if (opts.syncEst && estModeIn && !estModeIn.checked) { estModeIn.checked = true; estModeIn.dispatchEvent(new Event('change', { bubbles: true })); }
+    var reqH = byId('req-h');
+    if (reqH) reqH.textContent = mode === 'print' ? 'Print a model you found' : mode === 'comms' ? 'Team comms enquiry' : 'Tell me what you need';
+  }
+  flowBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.getAttribute('data-flow-btn');
+      setFlow(m, { syncEst: true });
+      if (isTemplate(details.value)) details.value = m === 'print' ? ASK['ask-print'] : '';
+    });
+  });
+
+  form.querySelectorAll('input[name=category]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      airsoftUi(); printUi();
+      if (flowRoot) {
+        if (r.id === 'cat-print' && curFlow !== 'print') setFlow('print', { keepCat: true });
+        else if (r.id === 'cat-comms' && curFlow !== 'comms') setFlow('comms', { keepCat: true });
+        else if (r.id !== 'cat-print' && r.id !== 'cat-comms' && curFlow !== 'custom') setFlow('custom', { keepCat: true });
+      }
+    });
+  });
   airsoftUi(); printUi();
 
   // Fill the form in from the link: #ask-meshtastic and #ask-atak from the services above, #ask-minis from the Minis page
@@ -496,18 +557,32 @@
   }
   function fromHash() {
     var h = decodeURIComponent((location.hash || '').slice(1));
+    if (h === 'estimate') {
+      setFlow('print', { openEst: true });
+      var est = byId('estimate'); if (est) est.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      return true;
+    }
+    if (h === 'comms') {
+      setFlow('comms');
+      var cm = byId('comms'); if (cm) cm.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      return true;
+    }
+    if (h === 'request') {
+      setFlow('custom');
+      toForm(); return true;
+    }
     var text = dynamicAsk(h);
     if (!text) return false;
     // Don't throw away something they've already typed.
     if (isTemplate(details.value)) details.value = text;
-    if (h === 'ask-minis') pick('cat-tabletop');
-    else if (h === 'ask-print') pick('cat-print');
-    else if (h === 'ask-slice') { pick('cat-repair'); var fs1 = form.querySelector('input[name=fit_slice]:not([value="No thanks"])'); if (fs1) fs1.checked = true; }
-    else if (/^ask-/.test(h)) pick('cat-comms');
-    else if (/^like-/.test(h)) { var g = (jobsIndex[h.slice(5)] || {}).g; pick(g === 'airsoft' ? 'cat-airsoft' : g === 'comms' ? 'cat-comms' : g === 'tabletop' ? 'cat-tabletop' : 'cat-other'); }
-    else if (/^reorder-FP-AIR/.test(h)) pick('cat-airsoft');
-    else if (/^reorder-FP-REP/.test(h)) pick('cat-repair');
-    else if (/^reorder-FP-TAB/.test(h)) pick('cat-tabletop');
+    if (h === 'ask-minis') { setFlow('custom', { keepCat: true }); pick('cat-tabletop'); }
+    else if (h === 'ask-print') { setFlow('print', { keepCat: true }); pick('cat-print'); }
+    else if (h === 'ask-slice') { setFlow('custom', { keepCat: true }); pick('cat-repair'); var fs1 = form.querySelector('input[name=fit_slice]:not([value="No thanks"])'); if (fs1) fs1.checked = true; }
+    else if (/^ask-/.test(h)) { setFlow('comms', { keepCat: true }); pick('cat-comms'); }
+    else if (/^like-/.test(h)) { var g = (jobsIndex[h.slice(5)] || {}).g; setFlow(g === 'comms' ? 'comms' : 'custom', { keepCat: true }); pick(g === 'airsoft' ? 'cat-airsoft' : g === 'comms' ? 'cat-comms' : g === 'tabletop' ? 'cat-tabletop' : 'cat-other'); }
+    else if (/^reorder-FP-AIR/.test(h)) { setFlow('custom', { keepCat: true }); pick('cat-airsoft'); }
+    else if (/^reorder-FP-REP/.test(h)) { setFlow('custom', { keepCat: true }); pick('cat-repair'); }
+    else if (/^reorder-FP-TAB/.test(h)) { setFlow('custom', { keepCat: true }); pick('cat-tabletop'); }
     toForm(); return true;
   }
 
@@ -529,7 +604,10 @@
   form.addEventListener('input', saveDraft);
   form.addEventListener('change', saveDraft);
   loadDraft();
-  fromHash();
+  if (!fromHash()) {
+    var checkedCat = form.querySelector('input[name=category]:checked');
+    setFlow(checkedCat && checkedCat.id === 'cat-print' ? 'print' : checkedCat && checkedCat.id === 'cat-comms' ? 'comms' : 'custom', { keepCat: true });
+  }
   window.addEventListener('hashchange', fromHash);
 
   // Photos
