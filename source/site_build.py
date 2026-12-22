@@ -77,8 +77,8 @@ ICON_DIE = die_icon()
 FONT = stencil_woff2()
 FAVICON = "data:image/svg+xml;base64," + base64.b64encode(FAV.encode()).decode()
 
-TITLE = "Field Printed"
-DESC = "Tested 3D-printed airsoft kit, tabletop accessories and repair parts, tested and printed in the UK."
+TITLE = "Custom 3D printing, made to order in the UK | Field Printed"
+DESC = "Replacement parts, household fixes, organisers, minis and models you found online, 3D printed to order in the UK. Send a photo, link or STL for a quote."
 
 STYLE = """
 /* Layout: one narrow column like a kit label, on a faint build-plate grid. Dark by design. */
@@ -990,6 +990,12 @@ input[type=number],#code-in{font-family:var(--mono)}
 .ws-card:hover span.ws-t{color:var(--paper)}
 
 .extras-band{display:grid;grid-template-columns:1fr;gap:12px}
+h2 + .extras-band{margin-top:16px}
+/* homepage photo slots with no photo yet */
+.ph-slot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 12px 30px;text-align:center;border:1px dashed var(--coyote);
+  background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(179,155,112,.07) 12px 24px)}
+.ph-slot b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+.ph-slot span{font:400 13px/1.35 var(--sans);color:var(--muted);max-width:22ch}
 .extra-card{display:flex;flex-direction:column;gap:8px;padding:20px 22px;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--paper);transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
 .extra-card:hover{border-color:var(--paper);background:var(--raised-2)}
 .extra-card h3{font:900 24px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;margin:2px 0 0}
@@ -1055,6 +1061,8 @@ input[type=number],#code-in{font-family:var(--mono)}
   .hm-card.hm-big{grid-column:1;grid-row:1/span 2;aspect-ratio:auto;min-height:360px}
   .hm-card{aspect-ratio:4/3}
   .paths{grid-template-columns:repeat(3,1fr);gap:16px}
+  .paths-4{grid-template-columns:repeat(4,1fr)}
+  .paths-4 .path-card{padding:20px}
   .path-card{padding:24px;min-height:220px}
   .how-band{grid-template-columns:repeat(3,1fr);gap:24px;padding:22px 24px}
   .work-strip{grid-template-columns:repeat(4,1fr);gap:16px}
@@ -1103,7 +1111,7 @@ MEASURE_PAGES = ("drawer-baseplates.html", "rack-faceplates.html", "fit-slice.ht
 
 
 def nav(current):
-    pages = [("shop.html", "Shop"), ("request.html", "Custom & Quote"), ("minis.html", "Minis"), ("jobs.html", "Recent work")]
+    pages = [("request.html", "Custom prints"), ("minis.html", "Minis"), ("jobs.html", "Recent work"), ("shop.html", "Airsoft shop")]
     here = "request.html" if current == "atak-watches.html" else current
     links = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == here else "", t) for h, t in pages)
     mark = MARK.replace('<svg ', '<svg class="top-mark" ', 1)
@@ -1115,15 +1123,15 @@ def nav(current):
 FOOTER = """  <footer class="site-foot">
     <div class="sf-brand">
       <a class="top-brand" href="index.html" aria-label="Field Printed home">__MARK_FOOT__<span>Field Printed</span></a>
-      <p>Tested 3D-printed airsoft kit, tabletop accessories and custom repair parts, printed to order in the UK.</p>
+      <p>Useful prints. No tat. Replacement parts, home fixes, minis and airsoft kit, printed to order in the UK.</p>
       <span class="sf-copy">&#169; 2026 Field Printed &#183; UK postage</span>
     </div>
     <div class="sf-col">
       <b>Pages</b>
-      <a href="shop.html">Shop ready-made</a>
-      <a href="request.html">Custom &amp; Quote</a>
+      <a href="request.html">Custom prints</a>
       <a href="minis.html">Resin miniatures</a>
       <a href="jobs.html">Recent work</a>
+      <a href="shop.html">Airsoft shop</a>
     </div>
     <div class="sf-col">
       <b>Tools &amp; Specs</b>
@@ -1184,97 +1192,118 @@ DATA = """  <!-- APPROVED KIT: add one { } block per print that PASSED, separate
   </script>
 """
 
+# Homepage photo slots. Drop a photo with this name into photos/ and rebuild: it replaces the
+# "Photo needed" box. Until then the box says what to shoot.
+def photo_slot(fname, alt, need):
+    if os.path.isfile(os.path.join(HERE, "..", "photos", fname)):
+        return '<img src="img/%s" alt="%s" loading="lazy">' % (fname, html.escape(alt, quote=True))
+    return '<span class="ph-slot"><b>Photo needed</b><span>%s</span></span>' % html.escape(need)
+
+
 HOME = """
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-copy">
       __LOGO__
-      <h1 id="hero-h">Tested parts, printed to order</h1>
-      <p class="hero-lead">Airsoft kit, discontinued repair parts and useful prints, tested on real kit and posted across the UK. Buy ready-made straight away, or send a link, STL or photo for a quote.</p>
+      <h1 id="hero-h">Useful prints. No tat.</h1>
+      <p class="hero-lead">3D printing, made to order in the UK. Replacement parts, household fixes, organisers, minis, or a model you found online. Send a photo, link or STL and I'll reply with a price.</p>
       <div class="hero-acts">
-        <a class="btn" href="shop.html">Browse ready-made kit &#8594;</a>
-        <a class="btn-sec" href="request.html">Quote a custom part</a>
+        <a class="btn" href="request.html">Get a quote &#8594;</a>
+        <a class="btn-sec" href="request.html#estimate">Rough price first</a>
       </div>
-      <p class="hero-meta">PETG &#183; Carbon-fibre PETG &#183; Resin &#183; UK postage included on shop kit</p>
+      <p class="hero-meta">PETG &#183; Carbon-fibre PETG &#183; Resin &#183; Posted across the UK</p>
     </div>
-    <div class="hero-mosaic" aria-label="Recent prints on the workbench">
-      <a class="hm-card hm-big" href="shop.html">
-        <img src="img/m249-bench.jpg" alt="Printed M249 hand rail fitted on the workbench">
-        <span class="hm-tag">In the shop &#183; M249 hand rail</span>
+    <div class="hero-mosaic" aria-label="Recent prints">
+      <a class="hm-card hm-big" href="jobs.html#album-wargaming-terrain">
+        <img src="img/work-terrain.jpg" alt="Printed tabletop terrain: ruined buildings, a tower and a graveyard">
+        <span class="hm-tag">Tabletop terrain</span>
       </a>
-      <a class="hm-card" href="jobs.html#album-mcx-hand-rail">
-        <img src="img/work-mcx-fitted.jpg" alt="Printed handguard fitted to an airsoft MCX" style="object-position:32% 50%">
-        <span class="hm-tag">MCX handguard</span>
+      <a class="hm-card" href="request.html#request">
+        __SLOT_REPAIR__
+        <span class="hm-tag">Replacement parts</span>
       </a>
-      <a class="hm-card" href="request.html#comms">
-        <img src="img/node-card.jpg" alt="Meshtastic node in a tan printed case with antenna">
-        <span class="hm-tag">Team comms</span>
+      <a class="hm-card" href="jobs.html#album-meshtastic-hub">
+        <img src="img/work-hub.jpg" alt="Meshtastic hub in a white printed box" style="object-position:50% 92%">
+        <span class="hm-tag">Printed cases</span>
       </a>
     </div>
   </section>
 
   <section class="paths-sec" aria-labelledby="need-h">
     <div>
-      <p class="label">Three ways to order</p>
-      <h2 id="need-h">How would you like to start?</h2>
+      <p class="label">Four ways to start</p>
+      <h2 id="need-h">What do you need?</h2>
     </div>
-    <nav class="paths" aria-label="How would you like to start?">
-      <a class="path-card is-primary" href="shop.html">
-        <span class="path-num">01 &#183; Ready-made</span>
-        <h3>Buy tested kit</h3>
-        <p>Proven airsoft rails and parts in PETG or carbon-fibre PETG. UK postage included, order and pay in one go.</p>
-        <span class="path-go">Shop ready-made &#8594;</span>
+    <nav class="paths paths-4" aria-label="What do you need?">
+      <a class="path-card is-primary" href="request.html#request">
+        <span class="path-num">01 &#183; Something broke</span>
+        <h3>Replace a part</h3>
+        <p>Snapped clip, lost knob or a bracket nobody sells any more. Send a photo of it next to a ruler.</p>
+        <span class="path-go">Send a photo &#8594;</span>
       </a>
       <a class="path-card" href="request.html#ask-print">
-        <span class="path-num">02 &#183; Got a 3D file?</span>
-        <h3>Print a model you found</h3>
-        <p>Paste a MakerWorld, Cults3D or Printables link, or drop in an STL file for a rough ballpark first.</p>
+        <span class="path-num">02 &#183; Found a file</span>
+        <h3>Print a model</h3>
+        <p>Paste a MakerWorld, Cults3D or Printables link, or send your own STL file.</p>
         <span class="path-go">Send a link or STL &#8594;</span>
       </a>
-      <a class="path-card" href="request.html#request">
-        <span class="path-num">03 &#183; Need it made?</span>
-        <h3>Design or repair a part</h3>
-        <p>Broken household clip, custom mount or replica part. Send a photo next to a ruler and I quote by email.</p>
-        <span class="path-go">Start a custom request &#8594;</span>
+      <a class="path-card" href="request.html#ask-made">
+        <span class="path-num">03 &#183; Made to fit</span>
+        <h3>Design something new</h3>
+        <p>Organisers, holders, mounts and cases, drawn up to fit your space or your kit.</p>
+        <span class="path-go">Describe the job &#8594;</span>
+      </a>
+      <a class="path-card" href="minis.html">
+        <span class="path-num">04 &#183; Tabletop</span>
+        <h3>Minis and terrain</h3>
+        <p>Fine-detail resin figures in 28 mm and 32 mm, plus bits, bases and scenery.</p>
+        <span class="path-go">See resin printing &#8594;</span>
       </a>
     </nav>
   </section>
 
   <ol class="how-band" aria-label="How it works">
-    <li><b>01</b><div><strong>Tell me what you need</strong><span>Order ready-made kit, paste a 3D model link, or send photos and rough sizes.</span></div></li>
-    <li><b>02</b><div><strong>Clear price before you pay</strong><span>Shop prices include UK postage. Custom jobs are quoted clearly by email first.</span></div></li>
-    <li><b>03</b><div><strong>Printed, tested, posted</strong><span>Printed in dried filament on the bench, checked for fit, and posted across the UK.</span></div></li>
+    <li><b>01</b><div><strong>Tell me what you need</strong><span>Send photos and rough sizes, a link to a model, or an STL file.</span></div></li>
+    <li><b>02</b><div><strong>Clear price before you pay</strong><span>I check the job and email you a firm price. Nothing to pay until you say yes.</span></div></li>
+    <li><b>03</b><div><strong>Printed, checked, posted</strong><span>Printed in dried filament or resin, checked, and posted across the UK.</span></div></li>
   </ol>
 
   <section class="proof" aria-labelledby="proof-h">
     <div class="proof-head">
       <div><p class="label">Off the printer</p><h2 id="proof-h">Recent work</h2></div>
-      <a class="act" href="jobs.html">All 10 jobs &#8594;</a>
+      <a class="act" href="jobs.html">All __JOB_COUNT__ jobs &#8594;</a>
     </div>
     <div class="work-strip">
-      <a class="ws-card" href="jobs.html#album-mcx-hand-rail"><span class="ws-pic"><img src="img/work-mcx-fitted.jpg" alt="Printed handguard fitted to an airsoft MCX" style="object-position:32% 50%" loading="lazy"></span><span class="ws-t">MCX handguard rail</span></a>
-      <a class="ws-card" href="jobs.html#album-aap-conversion-kit"><span class="ws-pic"><img src="img/work-aap-rails.jpg" alt="Blue carbon-fibre rail sections" loading="lazy"></span><span class="ws-t">AAP carbon-fibre rails</span></a>
-      <a class="ws-card" href="jobs.html#album-meshtastic-node"><span class="ws-pic"><img src="img/work-node.jpg" alt="Meshtastic node in a tan printed case" loading="lazy"></span><span class="ws-t">UK 868 MHz Meshtastic node</span></a>
+      <a class="ws-card" href="request.html#request"><span class="ws-pic">__SLOT_FIX__</span><span class="ws-t">Household fix</span></a>
+      <a class="ws-card" href="request.html#ask-made"><span class="ws-pic">__SLOT_ORGANISER__</span><span class="ws-t">Organiser or holder</span></a>
+      <a class="ws-card" href="jobs.html#album-meshtastic-node"><span class="ws-pic"><img src="img/work-node.jpg" alt="Meshtastic node in a tan printed case" loading="lazy"></span><span class="ws-t">Meshtastic node case</span></a>
       <a class="ws-card" href="jobs.html#album-wargaming-terrain"><span class="ws-pic"><img src="img/work-terrain.jpg" alt="Printed tabletop wargaming terrain" loading="lazy"></span><span class="ws-t">Tabletop wargaming terrain</span></a>
     </div>
   </section>
 
-  <section aria-label="More services">
+  <section aria-labelledby="spec-h">
+    <p class="label">Also from the bench</p>
+    <h2 id="spec-h">Airsoft and comms</h2>
     <div class="extras-band">
-      <a class="extra-card" href="minis.html">
-        <span class="label">Tabletop &#183; Resin</span>
-        <h3>Resin miniatures</h3>
-        <p>Fine-detail 28 mm and 32 mm figures, squads, bits and bases printed from your sculpts or permitted designer files.</p>
-        <span class="path-go">See resin printing &#8594;</span>
+      <a class="extra-card" href="shop.html">
+        <span class="label">Airsoft &#183; 18+</span>
+        <h3>Airsoft kit</h3>
+        <p>Ready-made rails and parts for airsoft replicas, in PETG or carbon-fibre PETG. UK postage included, order and pay in one go.</p>
+        <span class="path-go">Airsoft shop &#8594;</span>
       </a>
       <a class="extra-card" href="request.html#comms">
-        <span class="label">Airsoft teams &#183; Comms</span>
+        <span class="label">Comms and mapping</span>
         <h3>Meshtastic nodes, ATAK &amp; watches</h3>
         <p>Pre-flashed UK 868 MHz nodes in printed cases, ATAK team config packs, and approved Wear OS marshal watches.</p>
-        <span class="path-go">Explore team comms &#8594;</span>
+        <span class="path-go">See comms and mapping &#8594;</span>
       </a>
     </div>
   </section>
 """
+for _k, _v in {
+        "__SLOT_REPAIR__": photo_slot("general-repair.jpg", "Printed replacement part next to the broken original", "Broken part next to its printed replacement"),
+        "__SLOT_FIX__": photo_slot("general-fix.jpg", "Printed household part fitted and in use", "A printed fix fitted at home"),
+        "__SLOT_ORGANISER__": photo_slot("general-organiser.jpg", "Printed organiser in use", "An organiser or holder in use")}.items():
+    HOME = HOME.replace(_k, _v)
 
 CHECKOUT = """
   <div class="paybar" id="paybar" hidden role="region" aria-label="Your order">
@@ -1448,8 +1477,8 @@ SHOP_MTM = """
 SHOP = """
   <header class="head">
     <p class="label">Printed to order</p>
-    <h1>Kit for sale</h1>
-    <p class="intro">Tough PETG or stiffer carbon-fibre PETG. Prices include UK postage, and you pay by PayPal when you order.</p>
+    <h1>Airsoft kit for sale</h1>
+    <p class="intro">Tough PETG or stiffer carbon-fibre PETG. Prices include UK postage, and you pay by PayPal when you order. After something else? <a href="request.html">Ask for a custom print</a>.</p>
     <nav class="jump" aria-label="On this page"><a class="hot" href="#approved">Kit</a>__MTM_JUMP__<a href="#reorder">Reorder by code</a><a href="#specs">Specs</a></nav>
   </header>
 
@@ -1560,21 +1589,21 @@ def fitslice_html():
 REQUEST = """
   <header class="head">
     <p class="label">Made to order</p>
-    <h1>Custom &amp; Quote</h1>
+    <h1>Custom prints</h1>
     <p class="intro">Pick what you're bringing below — I'll show just the bits you need, and reply by email with a confirmed price before you pay.</p>
   </header>
 
   <div id="flow-root" class="flow-root" data-flow="custom">
     <div class="flow-tabs" role="group" aria-label="Step 1: What are you bringing?">
+      <button type="button" class="flow-btn" data-flow-btn="custom" aria-pressed="true">
+        <span class="fb-k">01 &#183; Custom or repair</span>
+        <span class="fb-t">Design or fix a part</span>
+        <span class="fb-d">Broken clip, bracket, organiser or mount, made from photos &amp; sizes.</span>
+      </button>
       <button type="button" class="flow-btn" data-flow-btn="print" aria-pressed="false">
-        <span class="fb-k">01 &#183; Print a file</span>
+        <span class="fb-k">02 &#183; Print a file</span>
         <span class="fb-t">Print a model I found</span>
         <span class="fb-d">Paste a MakerWorld, Cults3D or Printables link, or check an STL file.</span>
-      </button>
-      <button type="button" class="flow-btn" data-flow-btn="custom" aria-pressed="true">
-        <span class="fb-k">02 &#183; Custom or repair</span>
-        <span class="fb-t">Design or fix a part</span>
-        <span class="fb-d">Broken clip, custom airsoft mount or tabletop part from photos &amp; sizes.</span>
       </button>
       <button type="button" class="flow-btn" data-flow-btn="comms" aria-pressed="false">
         <span class="fb-k">03 &#183; Teams &amp; mapping</span>
@@ -1585,7 +1614,7 @@ REQUEST = """
 
     <!-- SERVICES: shown upfront when Comms & mapping mode is active -->
     <section id="comms" aria-labelledby="comms-h" hidden>
-      <p class="label">For airsoft teams</p>
+      <p class="label">For teams</p>
       <h2 id="comms-h">Comms and mapping</h2>
       <div class="approved">
         <article class="item">
@@ -1707,8 +1736,9 @@ REQUEST = """
             <legend class="legend">What's it for?</legend>
             <div class="chips">
             <label class="chip"><input type="radio" name="category" id="cat-repair" value="Repair part" required data-name="what it's for"><span>Repair part</span></label>
-            <label class="chip"><input type="radio" name="category" id="cat-airsoft" value="Airsoft"><span>Airsoft</span></label>
+            <label class="chip"><input type="radio" name="category" id="cat-home" value="Home and storage"><span>Home and storage</span></label>
             <label class="chip"><input type="radio" name="category" id="cat-tabletop" value="Tabletop"><span>Tabletop</span></label>
+            <label class="chip"><input type="radio" name="category" id="cat-airsoft" value="Airsoft"><span>Airsoft</span></label>
             <label class="chip"><input type="radio" name="category" id="cat-comms" value="Comms and mapping"><span>Comms and mapping</span></label>
             <label class="chip"><input type="radio" name="category" id="cat-print" value="Print a file"><span>Print a file I found</span></label>
             <label class="chip"><input type="radio" name="category" id="cat-other" value="Something else"><span>Something else</span></label>
@@ -1756,7 +1786,7 @@ REQUEST = """
             <div class="row3">
               <div class="field">
                 <label for="model">Make, model, year</label>
-                <input type="text" id="model" name="model" placeholder="Replica or item model" enterkeyhint="next">
+                <input type="text" id="model" name="model" placeholder="Make and model of the item" enterkeyhint="next">
               </div>
               <div class="field">
                 <label for="measurements">Measurements in mm</label>
@@ -1809,11 +1839,11 @@ __FITSLICE__
 
       <section aria-labelledby="make-h">
         <p class="label">What I print</p>
-        <h2 id="make-h">Kit that earns its spool</h2>
+        <h2 id="make-h">Prints that earn their spool</h2>
         <ul class="aside-list">
-          <li>__ICON_FIX__<div><strong>Repair parts</strong>Discontinued clips, brackets and knobs remade from your broken one.</div></li>
-          <li>__ICON_KIT__<div><strong>Airsoft kit</strong>Rails, handguards, pouches and mounts tested at real games. Airsoft only.</div></li>
+          <li>__ICON_FIX__<div><strong>Repairs and home</strong>Discontinued clips, brackets and knobs remade from your broken one, plus organisers and holders.</div></li>
           <li>__ICON_DIE__<div><strong>Tabletop</strong>Dice boxes, measuring tools, terrain and resin miniatures.</div></li>
+          <li>__ICON_KIT__<div><strong>Airsoft kit</strong>Rails, handguards, pouches and mounts tested at real games. Airsoft only.</div></li>
         </ul>
         <p class="hint" style="margin-top:12px">Need a critical fit checked first? <a href="fit-slice.html">How Fit-slice works &#8594;</a></p>
       </section>
@@ -1830,7 +1860,7 @@ __FITSLICE__
 # album with every photo, next/previous, swipe and the notes below.
 #   id        short web name, lowercase with hyphens (used in links: jobs.html#album-<id>)
 #   title     card and album title, sentence case
-#   group     "airsoft", "comms" or "tabletop"
+#   group     "home", "tabletop", "comms" or "airsoft"
 #   summary   one or two plain sentences (optional)
 #   material  e.g. "PETG-CF, grey" (optional)
 #   process   print details, e.g. "Bambu H2S, 0.4 mm nozzle, 1h40" (optional; never filament cost)
@@ -1842,7 +1872,8 @@ __FITSLICE__
 #             src is a file in 03-website/photos (copied to img/), alt describes it for screen readers,
 #             caption is the short line under the photo, pos is an optional CSS object-position for the cover.
 # Leave a field out rather than guess. Airsoft only, "mock suppressors", no home maps or family items in shot.
-GROUPS = [("airsoft", "Airsoft"), ("comms", "Comms and mapping"), ("tabletop", "Tabletop")]
+# Sections show in this order; one with no jobs yet stays hidden.
+GROUPS = [("home", "Home and repair"), ("tabletop", "Tabletop"), ("comms", "Comms and mapping"), ("airsoft", "Airsoft")]
 PROJECTS = [
     {"id": "mcx-hand-rail", "title": "MCX hand rail", "group": "airsoft",
      "summary": "Printed handguard rail for an airsoft MCX, with angled slots. Shown fitted, close up and side on.",
@@ -2624,8 +2655,8 @@ ATAK_WATCHES_PAGE = (
 
 PAGES = [
     ("index.html", TITLE, DESC, HOME),
-    ("shop.html", "Shop | Field Printed", "Airsoft parts printed to order in PETG and carbon-fibre PETG. Order, then pay by PayPal.", SHOP),
-    ("request.html", "Custom parts | Field Printed", "Request a custom 3D-printed part, a Meshtastic node or ATAK team setup.", REQUEST),
+    ("shop.html", "Airsoft shop | Field Printed", "Airsoft parts printed to order in PETG and carbon-fibre PETG. Order, then pay by PayPal.", SHOP),
+    ("request.html", "Custom 3D prints and replacement parts | Field Printed", "Get a quote for a replacement part, an organiser or mount made to fit, or a 3D model you found online. Printed to order and posted across the UK.", REQUEST),
     ("atak-watches.html", "Approved ATAK watches | Field Printed", "Flick through approved used Wear OS 5+ watches for ATAK and MarshalWatch field deployment, with UK prices and specs.", ATAK_WATCHES_PAGE),
     ("minis.html", "Miniatures | Field Printed", "Resin-printed miniatures for tabletop wargames: single figures, units, bits and bases, printed to order.", MINIS),
     ("tools.html", "Tools | Field Printed", "Get a rough price for a 3D-printed part, print a model you found, test the fit first or reorder a part.", TOOLS_PAGE),
@@ -2634,7 +2665,7 @@ PAGES = [
     ("drawer-baseplates.html", "Drawer baseplates | Field Printed", "Gridfinity-compatible drawer baseplates made to your drawer size, posted flat in tiles. Price it yourself and order.", DRAWER_PAGE),
     ("rack-faceplates.html", "Rack faceplates | Field Printed", "3D-printed 1U and 2U faceplates for 10-inch racks, with cut-outs for a Raspberry Pi, NUC, switch or keystone jacks.", RACK_PAGE),
 ] if SHOW_MADE_TO_MEASURE else []) + [
-    ("jobs.html", "Recent jobs | Field Printed", "Photos of recent 3D-printed airsoft parts, Meshtastic nodes and tabletop terrain.", jobs_html()),
+    ("jobs.html", "Recent jobs | Field Printed", "Photos of recent 3D-printed jobs: tabletop terrain, Meshtastic cases and airsoft parts.", jobs_html()),
     ("staff.html", "Orders | Field Printed", "Staff sign in.", STAFF),
 ]
 
@@ -2694,7 +2725,7 @@ def fill(s):
               "__D_FILL__": d_fill_range(), "__R_FROM__": '<span data-price="rack.library1U">%s</span>' % gbp(R_PRICE["library1U"]),
               "__R_1U__": '<span data-price="rack.library1U">%s</span>' % gbp(R_PRICE["library1U"]), "__R_2U__": '<span data-price="rack.library2U">%s</span>' % gbp(R_PRICE["library2U"]), "__R_UNDER__": "%g" % R_PRICE["panelUnderMm"],
               "__LAYERS__": LAYERS_SVG, "__FITSLICE__": fitslice_html(), "__PARTS__": parts_json(),
-              "__JOBS_INDEX__": json.dumps({p["id"]: {"t": p["title"], "g": p["group"]} for p in PROJECTS}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}
+              "__JOB_COUNT__": str(len(PROJECTS)), "__JOBS_INDEX__": json.dumps({p["id"]: {"t": p["title"], "g": p["group"]} for p in PROJECTS}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}
     for k, v in tokens.items():
         s = s.replace(k, v)
     return (s.replace("__LOGO__", LOGO.replace('<svg ', '<svg class="logo" ', 1))

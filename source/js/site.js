@@ -428,7 +428,7 @@
     document.querySelectorAll('a.proj[data-album]').forEach(function (a) {
       a.addEventListener('click', function (e) { e.preventDefault(); openAlbum(a.getAttribute('data-album'), a); });
     });
-    // Filter chips: All, Airsoft, Comms and mapping, Tabletop
+    // Filter chips: All, then one per group in GROUPS
     var filters = byId('job-filters');
     if (filters) {
       var btns = filters.querySelectorAll('button[data-group]');
@@ -524,11 +524,12 @@
 
   // Fill the form in from the link: #ask-meshtastic and #ask-atak from the services above, #ask-minis from the Minis page
   var ASK = {
-    'ask-meshtastic': 'Enquiry: Meshtastic nodes\nHow many nodes: \nPhones (Android or iPhone): \nWhere you play: ',
+    'ask-meshtastic': 'Enquiry: Meshtastic nodes\nHow many nodes: \nPhones (Android or iPhone): \nWhere you\'ll use them: ',
     'ask-atak': 'Enquiry: ATAK team setup\nTeam size: \nPhones (Android or iPhone): \nRadios or Meshtastic already in use: ',
     'ask-watch': 'Enquiry: ATAK watch setup\nWatch model (or still choosing): \nAlready bought the watch (yes or no): \nPhone model (Android): ',
     'ask-slice': 'Fit-slice first, please\nWhat it has to fit: \nThe part that matters most (hole, clip, slot): ',
     'ask-print': 'Print request\nHow many: \nColour and material, if you mind: \nAnything to change (size, scale): ',
+    'ask-made': 'Made to fit\nWhat it needs to do: \nWhere it goes, or what it has to fit: \nRough size in mm: \nHow many: ',
     'ask-minis': 'Enquiry: Resin miniatures\nModel or file link: \nHow many: \nScale (28 mm, 32 mm or other): \nSupports removed or left on: '
   };
   var WATCH_NAMES = {
@@ -576,10 +577,11 @@
     // Don't throw away something they've already typed.
     if (isTemplate(details.value)) details.value = text;
     if (h === 'ask-minis') { setFlow('custom', { keepCat: true }); pick('cat-tabletop'); }
+    else if (h === 'ask-made') { setFlow('custom', { keepCat: true }); pick('cat-home'); }
     else if (h === 'ask-print') { setFlow('print', { keepCat: true }); pick('cat-print'); }
     else if (h === 'ask-slice') { setFlow('custom', { keepCat: true }); pick('cat-repair'); var fs1 = form.querySelector('input[name=fit_slice]:not([value="No thanks"])'); if (fs1) fs1.checked = true; }
     else if (/^ask-/.test(h)) { setFlow('comms', { keepCat: true }); pick('cat-comms'); }
-    else if (/^like-/.test(h)) { var g = (jobsIndex[h.slice(5)] || {}).g; setFlow(g === 'comms' ? 'comms' : 'custom', { keepCat: true }); pick(g === 'airsoft' ? 'cat-airsoft' : g === 'comms' ? 'cat-comms' : g === 'tabletop' ? 'cat-tabletop' : 'cat-other'); }
+    else if (/^like-/.test(h)) { var g = (jobsIndex[h.slice(5)] || {}).g; setFlow(g === 'comms' ? 'comms' : 'custom', { keepCat: true }); pick(g === 'airsoft' ? 'cat-airsoft' : g === 'comms' ? 'cat-comms' : g === 'tabletop' ? 'cat-tabletop' : g === 'home' ? 'cat-home' : 'cat-other'); }
     else if (/^reorder-FP-AIR/.test(h)) { setFlow('custom', { keepCat: true }); pick('cat-airsoft'); }
     else if (/^reorder-FP-REP/.test(h)) { setFlow('custom', { keepCat: true }); pick('cat-repair'); }
     else if (/^reorder-FP-TAB/.test(h)) { setFlow('custom', { keepCat: true }); pick('cat-tabletop'); }
